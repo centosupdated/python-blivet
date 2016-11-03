@@ -1,7 +1,7 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: http://fedoraproject.org/wiki/blivet
-Version: 0.61.15.37
+Version: 0.61.15.59
 Release: 1%{?dist}
 Epoch: 1
 License: LGPLv2+
@@ -64,9 +64,181 @@ make DESTDIR=%{buildroot} install
 %{python_sitelib}/*
 
 %changelog
+* Thu Sep 15 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.59-1
+- Properly calculate thin pool's vgSpaceUsed (vpodzime)
+  Related: rhbz#1374499
+- Remove cache and metadata space from pool for an LVRequest (vpodzime)
+  Resolves: rhbz#1374499
+
+* Mon Sep 12 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.58-1
+- Don't crash if lvm refuses to activate an lv. (dlehman)
+  Resolves: rhbz#1365758
+
+* Wed Sep 07 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.57-1
+- Relax the blivet device name requirements. (dshea)
+  Resolves: rhbz#1259491
+- Do not include both size and percent in kickstart logvol cmd. (dlehman)
+  Resolves: rhbz#1269124
+- Ignore NVDIMMs at OS installation time. (dlehman)
+  Resolves: rhbz#1334448
+
+* Fri Sep 02 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.56-1
+- Fix an overly inclusive regex in DeviceTree.resolveDevice. (dlehman)
+  Resolves: rhbz#1288118
+
+* Tue Aug 23 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.55-1
+- Fix lookup of md partition's disk. (dlehman)
+  Resolves: rhbz#1362161
+- fcoe: don't eat newlines in /etc/fcoe/NIC-cfg target system config (rvykydal)
+  Resolves: rhbz#1350411
+
+* Tue Aug 09 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.54-1
+- Check a device is a DASD before doing DASD-specific checks. (sbueno+anaconda)
+  Resolves: rhbz#1353667
+- Ensure biosboot shows up in kickstart (rmarshall)
+  Resolves: rhbz#1242666
+
+* Wed Jul 27 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.53-1
+- Suggest container names based on current hostname in installer (rvykydal)
+  Related: rhbz#1290858
+  Resolves: rhbz#1359631
+
+* Wed Jul 06 2016 Samantha N. Bueno <sbueno+anaconda@redhat.com> - 0.61.15.52-1
+- Add a method to determine if a udev device is a disk. (vtrefny)
+  Related: rhbz#1200833
+- Fix udev.resolve_glob to match device path too (vtrefny)
+  Related: rhbz#1200833
+
+* Fri Jun 24 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.51-1
+- fcoe: don't use dcb for autoconnecting of bnx2x and bnx2fc (rvykydal)
+  Resolves: rhbz#1261703
+- Use minimal alignment as needed when allocating small partitions. (dlehman)
+  Resolves: rhbz#1262137
+- Add support for minimal alignment of very small partitions. (dlehman)
+  Related: rhbz#1262137
+- Add an error class for alignment errors. (dlehman)
+  Related: rhbz#1262137
+
+* Tue Jun 14 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.50-1
+- Fix unit arg name in Size.roundToNearest call. (dlehman)
+  Resolves: rhbz#1346154
+  Related: rhbz#1257997
+
+* Fri Jun 10 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.49-1
+- Ignore errors activating unknown swap partitions (bcl)
+  Resolves: rhbz#1330763
+- Round down to nearest MiB value when writing ks parittion info.
+  (sbueno+anaconda)
+  Resolves: rhbz#1257997
+
+* Fri Jun 03 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.48-1
+- Make sure the DM path exists before setting status True (bcl)
+  Resolves: rhbz#1325707
+- Try harder to identify a partition's disk when necessary. (dlehman)
+  Related: rhbz#1266199
+  Related: rhbz#1294081
+- Add some fallback methods for finding a partition's disk. (dlehman)
+  Related: rhbz#1266199
+  Related: rhbz#1294081
+- Add kwarg to udev.resolve_devspec to return canonical device name. (dlehman)
+  Related: rhbz#1266199
+  Related: rhbz#1294081
+- Don't let unsupported or broken disklabels get in the way. (dlehman)
+  Resolves: rhbz#1294081
+  Resolves: rhbz#1266199
+- Convert device_get_dm_partition_disk to not be dm-specific. (dlehman)
+  Related: rhbz#1266199
+  Related: rhbz#1294081
+- Add a tearDown method to StorageTestCase. (dlehman)
+  Related: rhbz#1266199
+  Related: rhbz#1294081
+- Continue with recursive teardown beyond inactive devices. (dlehman)
+  Related: rhbz#1182229
+  Resolves: rhbz#1322981
+- Revert "Do not break the chain when an inactive device is torn down
+  recursively" (dlehman)
+  Related: rhbz#1322981
+- Don't traceback if we fail to examine an md member. (dlehman)
+  Resolves: rhbz#1196666
+- Disklabel commit errors can occur for disks, too. (dlehman)
+  Resolves: rhbz#1192571
+
+* Fri May 27 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.47-1
+- Remember VG name even if it seems to have no PVs (vpodzime)
+  Resolves: rhbz#1245038
+- Do not try to add internal LVs (vpodzime)
+  Resolves: rhbz#1271665
+
+* Wed May 25 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.46-1
+- Fix a typo when checking whether we're using an FBA DASD. (sbueno+anaconda)
+  Resolves: rhbz#1233438
+- Add xfs to default filesystem types (rmarshall)
+  Related: rhbz#1242666
+- Fix blivet constructor fs support check (rmarshall)
+  Related: rhbz#1242666
+- Kickstart missing bootloader partitions (rmarshall)
+  Resolves: rhbz#1242666
+
+* Fri May 06 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.45-1
+- Use device's mount options when mounting existing systems (vtrefny)
+  Related: rhbz#1250011
+- Fix root detection on btrfs in rescue mode (vtrefny)
+  Resolves: rhbz#1250011
+
+* Wed Apr 27 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.44-1
+- Ignore unused memo_dict arguments in __deepcopy__ methods. (clumens)
+  Related: rhbz#1267944
+- Do not create a copy of singleton objects (vpodzime)
+  Related: rhbz#1267944
+
+* Thu Apr 21 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.43-1
+- Increase the default size of /boot to 1 GB. (clumens)
+  Resolves: rhbz#1270883
+
+* Thu Apr 14 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.42-1
+- iscsi: allow installing bootloader on offload iscsi disks (qla4xxx)
+  (rvykydal)
+  Related: rhbz#1325134
+- Fix traceback when writing dasd.conf (sbueno+anaconda)
+  Resolves: rhbz#1031589
+- Disable LVM autobackup when doing image installs (wwoods)
+  Resolves: rhbz#1269144
+- Add attribute 'flags.lvm_metadata_backup' (wwoods)
+  Related: rhbz#1269144
+- devicelibs.lvm: refactor _getConfigArgs()/lvm() (wwoods)
+  Related: rhbz#1269144
+- lvm_test: refactoring + minor fix (wwoods)
+  Related: rhbz#1269144
+- devicelibs.lvm: fix pvmove(src, dest=DESTPATH) (wwoods)
+  Related: rhbz#1269144
+
+* Fri Apr 08 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.41-1
+- Account for bigger LVM meta data due to alignment on MD RAID (vpodzime)
+  Related: rhbz#1284660
+- Calculate the MD RAID superblock size from the right size (vpodzime)
+  Related: rhbz#1284660
+- Do not reserve extra space for metadata in a VG with RAID PVs (vpodzime)
+  Resolves: rhbz#1284660
+
+* Fri Apr 01 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.40-1
+- Fix the _bytes string list (dshea)
+  Related: rhbz#1314301
+
+* Fri Mar 18 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.39-1
+- Fix the parsing of translated sizes. (dshea)
+  Resolves: rhbz#1314301
+
+* Tue Mar 01 2016 Brian C. Lane <bcl@redhat.com> - 0.61.15.38-1
+- Switch to using rd.iscsi.initiator (bcl)
+  Resolves: rhbz#1268315
+- Use _netdev mount option as needed. (dlehman)
+  Resolves: rhbz#1290046
+- Fix the changelog message for udev deadlock fix. (bcl)
+  Related: rhbz#1272113
+
 * Fri Oct 16 2015 Brian C. Lane <bcl@redhat.com> - 0.61.15.37-1
 - Bypass util.run_program to avoid logging deadlock.
-  Related: rhbz#1267858
+  Resolves: rhbz#1272113
 
 * Tue Oct 13 2015 Brian C. Lane <bcl@redhat.com> - 0.61.15.36-1
 - Add a udev settle call after instantiating parted.Disk. (dlehman)
@@ -109,6 +281,14 @@ make DESTDIR=%{buildroot} install
   Resolves: rhbz#1155984
 - Only access storage.bootDisk once (sbueno+anaconda)
   Resolves: rhbz#1155984
+- Fix isDisk and partitionable properties for fwraid arrays. (dlehman)
+  Related: rhbz#1197582
+- Require a non-empty member set for md disks. (dlehman)
+  Related: rhbz#1197582
+- Replace property decorator on PartitionDevice.resizable. (dlehman)
+  Related: rhbz#1069597
+- Update unit tests related to mediaPresent. (dlehman)
+  Related: rhbz#1069597
 - Don't store UUIDs or labels of multipath members. (dlehman)
   Resolves: rhbz#1254232
 - Try to do fsck if resize fails before giving up (vpodzime)
