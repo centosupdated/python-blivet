@@ -23,7 +23,7 @@ Version: 3.1.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 10%{?prerelease}%{?dist}
+Release: 12%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -43,6 +43,7 @@ Patch9: 0009-Require-libfc-instead-of-fcoe-for-offloaded-FCoE.-15.patch
 Patch10: 0010-Use-udev-to-determine-if-disk-is-a-multipath-member.patch
 Patch11: 0011-Don-t-crash-if-blockdev-mpath-plugin-isn-t-available.patch
 Patch12: 0012-Ensure-correct-type-of-mpath-cache-member-list.patch
+Patch13: 0013-Add-flag-for-protecting-cdrom-devices-during-populate.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -203,6 +204,14 @@ configuration.
 %endif
 
 %changelog
+* Wed Aug 14 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-12
+- Rebuild with fixed gating
+  Related: rhbz#1734318
+
+* Wed Aug 14 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-11
+- Add flag for protecting cdrom devices during populate
+  Resolves: rhbz#1734318
+
 * Wed Apr 03 2019 David Lehman <dlehman@redhat.com> - 3.1.0-10
 - Ensure correct type of mpath cache member list.
   Related: rhbz#1672971
