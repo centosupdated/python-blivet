@@ -1,4 +1,4 @@
-From d2d9a4e0c086a0551dac644d45954f23e0116ef1 Mon Sep 17 00:00:00 2001
+From fd07d14ad1f19c700d5344c8af11be6a1e314ceb Mon Sep 17 00:00:00 2001
 From: Vojtech Trefny <vtrefny@redhat.com>
 Date: Wed, 12 Sep 2018 10:45:41 +0200
 Subject: [PATCH 1/2] Allow removing btrfs volumes without btrfs support
@@ -16,7 +16,7 @@ diff --git a/blivet/deviceaction.py b/blivet/deviceaction.py
 index 3e337e18..b3e9e5f1 100644
 --- a/blivet/deviceaction.py
 +++ b/blivet/deviceaction.py
-@@ -160,15 +160,19 @@ class DeviceAction(util.ObjectID):
+@@ -160,15 +160,19 @@ def __init__(self, device):
          if not isinstance(device, StorageDevice):
              raise ValueError("arg 1 must be a StorageDevice instance")
  
@@ -41,7 +41,7 @@ index 3e337e18..b3e9e5f1 100644
      def apply(self):
          """ apply changes related to the action to the device(s) """
          self._applied = True
-@@ -379,6 +383,15 @@ class ActionDestroyDevice(DeviceAction):
+@@ -379,6 +383,15 @@ def __init__(self, device):
          # XXX should we insist that device.fs be None?
          DeviceAction.__init__(self, device)
  
@@ -57,11 +57,8 @@ index 3e337e18..b3e9e5f1 100644
      def execute(self, callbacks=None):
          super(ActionDestroyDevice, self).execute(callbacks=callbacks)
          self.device.destroy()
--- 
-2.17.1
 
-
-From a9bcf26e085160a84b78c396c33cd0a77a35a746 Mon Sep 17 00:00:00 2001
+From b9f1b4acb654c5fb70be1a2200bcf3a34dcde467 Mon Sep 17 00:00:00 2001
 From: Vojtech Trefny <vtrefny@redhat.com>
 Date: Mon, 17 Sep 2018 10:25:24 +0200
 Subject: [PATCH 2/2] Check device dependencies only for device actions
@@ -73,13 +70,14 @@ without libblockdev crypto plugin.
 Related: rhbz#1605213
 ---
  blivet/deviceaction.py                  | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tests/devices_test/dependencies_test.py | 4 ----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/blivet/deviceaction.py b/blivet/deviceaction.py
 index b3e9e5f1..14a06ff0 100644
 --- a/blivet/deviceaction.py
 +++ b/blivet/deviceaction.py
-@@ -162,7 +162,8 @@ class DeviceAction(util.ObjectID):
+@@ -162,7 +162,8 @@ def __init__(self, device):
  
          self.device = device
  
@@ -89,6 +87,18 @@ index b3e9e5f1..14a06ff0 100644
  
          self.container = getattr(self.device, "container", None)
          self._applied = False
--- 
-2.17.1
-
+diff --git a/tests/devices_test/dependencies_test.py b/tests/devices_test/dependencies_test.py
+index 0b44493e..e6b5bdb4 100644
+--- a/tests/devices_test/dependencies_test.py
++++ b/tests/devices_test/dependencies_test.py
+@@ -97,10 +97,6 @@ def test_availability_mdraidplugin(self):
+             ActionCreateDevice(self.luks)
+         with self.assertRaises(DependencyError):
+             ActionDestroyDevice(self.dev)
+-        with self.assertRaises(DependencyError):
+-            ActionCreateFormat(self.dev)
+-        with self.assertRaises(DependencyError):
+-            ActionDestroyFormat(self.dev)
+ 
+     def _clean_up(self):
+         availability.BLOCKDEV_MDRAID_PLUGIN._method = self.mdraid_method

@@ -23,13 +23,14 @@ Version: 3.1.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 12%{?prerelease}%{?dist}
+Release: 17%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
 %global realname blivet
 %global realversion %{version}%{?prerelease}
 Source0: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}.tar.gz
+Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}-tests.tar.gz
 Patch0: 0001-force-lvm-cli.plugin
 Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-separate-dmraid-availability-check.patch
@@ -43,7 +44,18 @@ Patch9: 0009-Require-libfc-instead-of-fcoe-for-offloaded-FCoE.-15.patch
 Patch10: 0010-Use-udev-to-determine-if-disk-is-a-multipath-member.patch
 Patch11: 0011-Don-t-crash-if-blockdev-mpath-plugin-isn-t-available.patch
 Patch12: 0012-Ensure-correct-type-of-mpath-cache-member-list.patch
-Patch13: 0013-Add-flag-for-protecting-cdrom-devices-during-populate.patch
+Patch13: 0013-Various-test-fixes.patch
+Patch14: 0014-Tests-archive.patch
+Patch15: 0015-Deactivate-incomplete-VGs.patch
+Patch16: 0016-Automatically-adjust-size-of-growable-devices-for-new-format.patch
+Patch17: 0017-Add-flag-for-protecting-cdrom-devices-during-populate.patch
+Patch18: 0018-Clean-up-some-errors-evident-in-installer-logs.patch
+Patch19: 0019-Use-dasd-disklabel-for-vm-disks-backed-by-dasds.patch
+Patch20: 0020-Fix-reading-LV-attributes-in-LVMVolumeGroupDevice.patch
+Patch21: 0021-Correctly-handle-non-unicode-iSCSI-initiator-names.patch
+Patch22: 0022-Do-not-crash-if-dm_get_member_raid_sets-fails.patch
+Patch23: 0023-Minor-cleanups-to-reduce-log-noise.patch
+Patch24: 0024-Fix-util.detect_virt-function.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -171,7 +183,9 @@ configuration.
 %endif
 
 %prep
-%autosetup -n %{realname}-%{realversion} -p1
+%autosetup -n %{realname}-%{realversion} -N
+%autosetup -n %{realname}-%{realversion} -b1 -p1
+
 
 %build
 %{?with_python2:make PYTHON=%{__python2}}
@@ -204,13 +218,43 @@ configuration.
 %endif
 
 %changelog
-* Wed Aug 14 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-12
-- Rebuild with fixed gating
-  Related: rhbz#1734318
+* Wed Oct 02 2019 David Lehman <dlehman@redhat.com> - 3.1.0-17
+- Fix util.detect_virt function
+  Resolves: rhbz#1676935
 
-* Wed Aug 14 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-11
+* Mon Aug 05 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-16
+- Minor cleanups to reduce log noise
+  Related: rhbz#1579375
+
+* Mon Jul 15 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-15
+- Do not crash if 'dm.get_member_raid_sets' fails
+  Resolves: rhbz#1704289
+
+* Tue Jul 02 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-14
+- Correctly handle non-unicode iSCSI initiator names
+  Resolves: rhbz#1632117
+
+* Tue Jun 18 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-13
+- Fix reading LV attributes in LVMVolumeGroupDevice.status
+  Resolves: rhbz#1721381
+
+* Fri Jun 14 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-12
+- Deactivate incomplete VGs along with everything else
+  Resolves: rhbz#1635125
+- Automatically adjust size of growable devices for new format
+  Resolves: rhbz#1680013
 - Add flag for protecting cdrom devices during populate
-  Resolves: rhbz#1734318
+  Resolves: rhbz#1719648
+- Clean up some errors evident in installer logs
+  Resolves: rhbz#1579375
+- Use dasd disklabel for vm disks backed by dasds
+  Resolves: rhbz#1676935
+
+* Thu May 16 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-11
+- Various test fixes for RHEL 8
+  Related: rhbz#1682561
+- Add upstream test suite to the SRPM
+  Related: rhbz#1682561
 
 * Wed Apr 03 2019 David Lehman <dlehman@redhat.com> - 3.1.0-10
 - Ensure correct type of mpath cache member list.
