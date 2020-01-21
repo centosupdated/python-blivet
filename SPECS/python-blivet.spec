@@ -23,7 +23,7 @@ Version: 3.1.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 13%{?prerelease}%{?dist}
+Release: 18%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -52,6 +52,11 @@ Patch17: 0017-Add-flag-for-protecting-cdrom-devices-during-populate.patch
 Patch18: 0018-Clean-up-some-errors-evident-in-installer-logs.patch
 Patch19: 0019-Use-dasd-disklabel-for-vm-disks-backed-by-dasds.patch
 Patch20: 0020-Fix-reading-LV-attributes-in-LVMVolumeGroupDevice.patch
+Patch21: 0021-Correctly-handle-non-unicode-iSCSI-initiator-names.patch
+Patch22: 0022-Do-not-crash-if-dm_get_member_raid_sets-fails.patch
+Patch23: 0023-Minor-cleanups-to-reduce-log-noise.patch
+Patch24: 0024-Fix-util.detect_virt-function.patch
+Patch25: 0025-Check-for-PV-sector-size-when-creating-new-VG.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -214,6 +219,26 @@ configuration.
 %endif
 
 %changelog
+* Tue Nov 19 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-18
+- Check for PV sector size when creating new VG
+  Resolves: rhbz#1754446
+
+* Wed Oct 02 2019 David Lehman <dlehman@redhat.com> - 3.1.0-17
+- Fix util.detect_virt function
+  Resolves: rhbz#1676935
+
+* Mon Aug 05 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-16
+- Minor cleanups to reduce log noise
+  Related: rhbz#1579375
+
+* Mon Jul 15 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-15
+- Do not crash if 'dm.get_member_raid_sets' fails
+  Resolves: rhbz#1704289
+
+* Tue Jul 02 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-14
+- Correctly handle non-unicode iSCSI initiator names
+  Resolves: rhbz#1632117
+
 * Tue Jun 18 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-13
 - Fix reading LV attributes in LVMVolumeGroupDevice.status
   Resolves: rhbz#1721381
