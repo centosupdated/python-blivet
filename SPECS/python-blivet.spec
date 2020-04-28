@@ -23,7 +23,7 @@ Version: 3.1.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 17%{?prerelease}%{?dist}
+Release: 20%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -56,6 +56,11 @@ Patch21: 0021-Correctly-handle-non-unicode-iSCSI-initiator-names.patch
 Patch22: 0022-Do-not-crash-if-dm_get_member_raid_sets-fails.patch
 Patch23: 0023-Minor-cleanups-to-reduce-log-noise.patch
 Patch24: 0024-Fix-util.detect_virt-function.patch
+Patch25: 0025-Check-for-PV-sector-size-when-creating-new-VG.patch
+Patch26: 0026-Tell-lvm-to-ignore-skip-activation-flag-on-lvs-we-are-removing-or-otherwise-modifying.patch
+Patch27: 0027-Align-base-partition-sizes-in-PartitionFactory.patch
+Patch28: 0028-Add-recognition-of-Dell-FW-RAID-to-udev-device_is_disk.patch
+Patch29: 0029-add-y-to-lvm.pvcreate.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -218,6 +223,28 @@ configuration.
 %endif
 
 %changelog
+* Mon Mar 02 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-20
+- add `-y' to lvm.pvcreate
+  Resolves: rhbz#1768494
+
+* Wed Jan 29 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-19
+- Override LVM skip-activation to allow for thorough removal
+  Resolves: rhbz#1766498
+- Make sure LVs are writable before wiping
+  Related: rhbz#1766498
+- Fix udev test names so they actually get run.
+  Related: rhbz#1758102
+- Add recognition of Dell FW RAID to udev.device_is_disk.
+  Resolves: rhbz#1758102
+- Align base sizes up if smaller than min I/O size.
+  Resolves: rhbz#1781106
+- Make minimal and optimal alignment getters public.
+  Related: rhbz#1781106
+
+* Tue Nov 19 2019 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-18
+- Check for PV sector size when creating new VG
+  Resolves: rhbz#1754446
+
 * Wed Oct 02 2019 David Lehman <dlehman@redhat.com> - 3.1.0-17
 - Fix util.detect_virt function
   Resolves: rhbz#1676935
