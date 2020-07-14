@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 1%{?prerelease}%{?dist}
+Release: 3%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -34,6 +34,8 @@ Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realver
 Patch0: 0001-force-lvm-cli.plugin
 Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-Skip-test_mounting-for-filesystems-that-are-not-moun.patch
+Patch3: 0004-Add-extra-sleep-after-pvremove-call.patch
+Patch4: 0005-Round-down-to-nearest-MiB-value-when-writing-ks-parittion-info.ks
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -195,6 +197,14 @@ configuration.
 %endif
 
 %changelog
+* Tue Jun 30 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-3
+- Round down to nearest MiB value when writing ks parittion info
+  Resolves: rhbz#1850670
+
+* Wed Jun 24 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-2
+- Add extra sleep after pvremove call
+  Resolves: rhbz#1640601
+
 * Fri May 22 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-1
 - Rebase to the latest upstream release 3.2.2
   Resolves: rhbz#1714970
