@@ -23,7 +23,7 @@ Version: 3.1.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 20%{?prerelease}%{?dist}
+Release: 21%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -61,6 +61,8 @@ Patch26: 0026-Tell-lvm-to-ignore-skip-activation-flag-on-lvs-we-are-removing-or-
 Patch27: 0027-Align-base-partition-sizes-in-PartitionFactory.patch
 Patch28: 0028-Add-recognition-of-Dell-FW-RAID-to-udev-device_is_disk.patch
 Patch29: 0029-add-y-to-lvm.pvcreate.patch
+Patch30: 0030-Add-setters-for-requested_size-percent-form-LVMVolum.patch
+Patch31: 0031-Allow-for-reserved-vg-space-and-a-growable-thin-pool.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -223,6 +225,12 @@ configuration.
 %endif
 
 %changelog
+* Wed Jun 10 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-21
+- Add setters for requested_size/percent form LVMVolumeGroupDevice
+  Related: rhbz#1841131
+- Allow for reserved vg space and a growable thin pool.
+  Resolves: rhbz#1841131
+
 * Mon Mar 02 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-20
 - add `-y' to lvm.pvcreate
   Resolves: rhbz#1768494
