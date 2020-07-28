@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 3%{?prerelease}%{?dist}
+Release: 5%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -36,6 +36,10 @@ Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-Skip-test_mounting-for-filesystems-that-are-not-moun.patch
 Patch3: 0004-Add-extra-sleep-after-pvremove-call.patch
 Patch4: 0005-Round-down-to-nearest-MiB-value-when-writing-ks-parittion-info.ks
+Patch5: 0006-Blivet-RHEL-8.3-localization-update.patch
+Patch6: 0007-Do-not-use-FSAVAIL-and-FSUSE-options-when-running-lsblk.patch
+Patch7: 0008-set-allowed-disk-labels-for-s390x-as-standard-ones-plus-dasd.patch
+Patch8: 0009-Do-not-use-BlockDev-utils_have_kernel_module-to-check-for-modules.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -197,6 +201,18 @@ configuration.
 %endif
 
 %changelog
+* Thu Jul 16 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-5
+- set allowed disk labels for s390x as standard ones (msdos + gpt) plus dasd
+  Resolves: rhbz#1855200
+- Do not use BlockDev.utils_have_kernel_module to check for modules
+  Resolves: rhbz#1855344
+
+* Thu Jul 09 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-4
+- Blivet RHEL 8.3 localization update
+  Resolves: rhbz#182056
+- Do not use FSAVAIL and FSUSE% options when running lsblk
+  Resolves: rhbz#1853624
+
 * Tue Jun 30 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-3
 - Round down to nearest MiB value when writing ks parittion info
   Resolves: rhbz#1850670
