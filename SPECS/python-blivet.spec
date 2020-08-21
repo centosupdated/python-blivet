@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 5%{?prerelease}%{?dist}
+Release: 6%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -40,6 +40,8 @@ Patch5: 0006-Blivet-RHEL-8.3-localization-update.patch
 Patch6: 0007-Do-not-use-FSAVAIL-and-FSUSE-options-when-running-lsblk.patch
 Patch7: 0008-set-allowed-disk-labels-for-s390x-as-standard-ones-plus-dasd.patch
 Patch8: 0009-Do-not-use-BlockDev-utils_have_kernel_module-to-check-for-modules.patch
+Patch9: 0010-Fix-name-resolution-for-MD-devices-and-partitions-on.patch
+Patch10: 0011-Fix-ignoring-disk-devices-with-parents-or-children.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -201,6 +203,12 @@ configuration.
 %endif
 
 %changelog
+* Thu Aug 20 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-6
+- Fix name resolution for MD devices and partitions on them
+  Resolves: rhbz#1862904
+- Fix ignoring disk devices with parents or children
+  Resolves: rhbz#1866243
+
 * Thu Jul 16 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-5
 - set allowed disk labels for s390x as standard ones (msdos + gpt) plus dasd
   Resolves: rhbz#1855200
