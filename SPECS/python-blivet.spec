@@ -19,11 +19,11 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: https://storageapis.wordpress.com/projects/blivet
-Version: 3.1.0
+Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 21%{?prerelease}%{?dist}
+Release: 6%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -33,43 +33,22 @@ Source0: http://github.com/storaged-project/blivet/archive/%{realname}-%{realver
 Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}-tests.tar.gz
 Patch0: 0001-force-lvm-cli.plugin
 Patch1: 0002-remove-btrfs-plugin.patch
-Patch2: 0003-separate-dmraid-availability-check.patch
-Patch3: 0004-allow-removing-btrfs-volumes-without-btrfs-support.patch
-Patch4: 0005-arm7-cleanups.patch
-Patch5: 0006-Fix-options-for-ISCSI-functions.patch
-Patch6: 0007-Wipe-all-stale-metadata-after-creating-md-array.patch
-Patch7: 0008-Copy-the-iSCSI-initiator-name-file-to-the-installed-system.patch
-Patch8: 0008-po-updates.patch
-Patch9: 0009-Require-libfc-instead-of-fcoe-for-offloaded-FCoE.-15.patch
-Patch10: 0010-Use-udev-to-determine-if-disk-is-a-multipath-member.patch
-Patch11: 0011-Don-t-crash-if-blockdev-mpath-plugin-isn-t-available.patch
-Patch12: 0012-Ensure-correct-type-of-mpath-cache-member-list.patch
-Patch13: 0013-Various-test-fixes.patch
-Patch14: 0014-Tests-archive.patch
-Patch15: 0015-Deactivate-incomplete-VGs.patch
-Patch16: 0016-Automatically-adjust-size-of-growable-devices-for-new-format.patch
-Patch17: 0017-Add-flag-for-protecting-cdrom-devices-during-populate.patch
-Patch18: 0018-Clean-up-some-errors-evident-in-installer-logs.patch
-Patch19: 0019-Use-dasd-disklabel-for-vm-disks-backed-by-dasds.patch
-Patch20: 0020-Fix-reading-LV-attributes-in-LVMVolumeGroupDevice.patch
-Patch21: 0021-Correctly-handle-non-unicode-iSCSI-initiator-names.patch
-Patch22: 0022-Do-not-crash-if-dm_get_member_raid_sets-fails.patch
-Patch23: 0023-Minor-cleanups-to-reduce-log-noise.patch
-Patch24: 0024-Fix-util.detect_virt-function.patch
-Patch25: 0025-Check-for-PV-sector-size-when-creating-new-VG.patch
-Patch26: 0026-Tell-lvm-to-ignore-skip-activation-flag-on-lvs-we-are-removing-or-otherwise-modifying.patch
-Patch27: 0027-Align-base-partition-sizes-in-PartitionFactory.patch
-Patch28: 0028-Add-recognition-of-Dell-FW-RAID-to-udev-device_is_disk.patch
-Patch29: 0029-add-y-to-lvm.pvcreate.patch
-Patch30: 0030-Add-setters-for-requested_size-percent-form-LVMVolum.patch
-Patch31: 0031-Allow-for-reserved-vg-space-and-a-growable-thin-pool.patch
+Patch2: 0003-Skip-test_mounting-for-filesystems-that-are-not-moun.patch
+Patch3: 0004-Add-extra-sleep-after-pvremove-call.patch
+Patch4: 0005-Round-down-to-nearest-MiB-value-when-writing-ks-parittion-info.ks
+Patch5: 0006-Blivet-RHEL-8.3-localization-update.patch
+Patch6: 0007-Do-not-use-FSAVAIL-and-FSUSE-options-when-running-lsblk.patch
+Patch7: 0008-set-allowed-disk-labels-for-s390x-as-standard-ones-plus-dasd.patch
+Patch8: 0009-Do-not-use-BlockDev-utils_have_kernel_module-to-check-for-modules.patch
+Patch9: 0010-Fix-name-resolution-for-MD-devices-and-partitions-on.patch
+Patch10: 0011-Fix-ignoring-disk-devices-with-parents-or-children.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
 %global partedver 1.8.1
 %global pypartedver 3.10.4
 %global utillinuxver 2.15.1
-%global libblockdevver 2.17
+%global libblockdevver 2.19
 %global libbytesizever 0.3
 %global pyudevver 0.18
 
@@ -193,7 +172,6 @@ configuration.
 %autosetup -n %{realname}-%{realversion} -N
 %autosetup -n %{realname}-%{realversion} -b1 -p1
 
-
 %build
 %{?with_python2:make PYTHON=%{__python2}}
 %{?with_python3:make PYTHON=%{__python3}}
@@ -225,11 +203,35 @@ configuration.
 %endif
 
 %changelog
-* Wed Jun 10 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-21
-- Add setters for requested_size/percent form LVMVolumeGroupDevice
-  Related: rhbz#1841131
-- Allow for reserved vg space and a growable thin pool.
-  Resolves: rhbz#1841131
+* Thu Aug 20 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-6
+- Fix name resolution for MD devices and partitions on them
+  Resolves: rhbz#1862904
+- Fix ignoring disk devices with parents or children
+  Resolves: rhbz#1866243
+
+* Thu Jul 16 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-5
+- set allowed disk labels for s390x as standard ones (msdos + gpt) plus dasd
+  Resolves: rhbz#1855200
+- Do not use BlockDev.utils_have_kernel_module to check for modules
+  Resolves: rhbz#1855344
+
+* Thu Jul 09 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-4
+- Blivet RHEL 8.3 localization update
+  Resolves: rhbz#182056
+- Do not use FSAVAIL and FSUSE% options when running lsblk
+  Resolves: rhbz#1853624
+
+* Tue Jun 30 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-3
+- Round down to nearest MiB value when writing ks parittion info
+  Resolves: rhbz#1850670
+
+* Wed Jun 24 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-2
+- Add extra sleep after pvremove call
+  Resolves: rhbz#1640601
+
+* Fri May 22 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-1
+- Rebase to the latest upstream release 3.2.2
+  Resolves: rhbz#1714970
 
 * Mon Mar 02 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.1.0-20
 - add `-y' to lvm.pvcreate
