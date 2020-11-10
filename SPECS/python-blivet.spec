@@ -1,7 +1,7 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: http://fedoraproject.org/wiki/blivet
-Version: 0.61.15.75
+Version: 0.61.15.76
 Release: 1%{?dist}
 Epoch: 1
 License: LGPLv2+
@@ -67,6 +67,12 @@ make DESTDIR=%{buildroot} install
 %{python_sitelib}/*
 
 %changelog
+* Mon Oct 05 2020 Vojtech Trefny <vtrefny@redhat.com> - 0.61.15.76-1
+- edd: Fix UnboundLocalError when trying to close fd in collect_mbrs (vtrefny)
+  Related: rhbz#1879920
+- Close fd if it fails to read the device (nashok)
+  Resolves: rhbz#1879920
+
 * Tue Aug 13 2019 Vojtech Trefny <vtrefny@redhat.com> - 0.61.15.75-1
 - Always set default key size to 512 bits for ciphers with XTS mode (vtrefny)
   Resolves: rhbz#1716674
