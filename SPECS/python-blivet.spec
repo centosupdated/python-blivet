@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 7%{?prerelease}%{?dist}
+Release: 8%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -47,6 +47,8 @@ Patch12: 0013-Do-not-limit-swap-to-128-GiB.patch
 Patch13: 0014-Use-UnusableConfigurationError-for-patially-hidden-multipath-devices.patch
 Patch14: 0015-Fix-possible-UnicodeDecodeError-when-reading-model-f.patch
 Patch15: 0016-Basic-LVM-VDO-support.patch
+Patch16: 0017-Let-parted-fix-fixable-issues-with-partition-table.patch
+Patch17: 0018-Fix-possible-UnicodeDecodeError-when-reading-sysfs-a.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -208,6 +210,12 @@ configuration.
 %endif
 
 %changelog
+* Mon Jan 11 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-8
+- Let parted fix fixable issues with partition table
+  Resolves: rhbz#1846869
+- Fix possible UnicodeDecodeError when reading sysfs attributes
+  Resolves: rhbz#1849326
+
 * Wed Nov 18 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-7
 - Add support for XFS format grow
   Resolves: rhbz#1862349
