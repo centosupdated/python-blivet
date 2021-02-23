@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 8%{?prerelease}%{?dist}
+Release: 9%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -49,6 +49,7 @@ Patch14: 0015-Fix-possible-UnicodeDecodeError-when-reading-model-f.patch
 Patch15: 0016-Basic-LVM-VDO-support.patch
 Patch16: 0017-Let-parted-fix-fixable-issues-with-partition-table.patch
 Patch17: 0018-Fix-possible-UnicodeDecodeError-when-reading-sysfs-a.patch
+Patch18: 0019-LVM-VDO-support.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -210,6 +211,10 @@ configuration.
 %endif
 
 %changelog
+* Tue Feb 9 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-9
+- LVM VDO support
+  Resolves: rhbz#1509337
+
 * Mon Jan 11 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-8
 - Let parted fix fixable issues with partition table
   Resolves: rhbz#1846869
