@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 9%{?prerelease}%{?dist}
+Release: 10%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -50,6 +50,7 @@ Patch15: 0016-Basic-LVM-VDO-support.patch
 Patch16: 0017-Let-parted-fix-fixable-issues-with-partition-table.patch
 Patch17: 0018-Fix-possible-UnicodeDecodeError-when-reading-sysfs-a.patch
 Patch18: 0019-LVM-VDO-support.patch
+Patch19: 0020-apply-directory-s-SELinux-context-to-freshly-created.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -211,6 +212,10 @@ configuration.
 %endif
 
 %changelog
+* Mon Mar 08 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-10
+- apply directory's SELinux context to freshly created mount points
+  Resolves: rhbz#1934076
+
 * Tue Feb 9 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-9
 - LVM VDO support
   Resolves: rhbz#1509337
