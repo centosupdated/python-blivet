@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 10%{?prerelease}%{?dist}
+Release: 11%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -51,6 +51,11 @@ Patch16: 0017-Let-parted-fix-fixable-issues-with-partition-table.patch
 Patch17: 0018-Fix-possible-UnicodeDecodeError-when-reading-sysfs-a.patch
 Patch18: 0019-LVM-VDO-support.patch
 Patch19: 0020-apply-directory-s-SELinux-context-to-freshly-created.patch
+
+## Hyperscale changes
+### Backports from upstream blivet
+Patch1001: 1001-apply-compression-settings-from-blivet.flags.btrfs_c.patch
+Patch1002: 1002-Try-to-get-Btrfs-volume-UUID-using-libblockdev-if-UD.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -181,6 +186,11 @@ configuration.
 %autosetup -n %{realname}-%{realversion} -N
 %autosetup -n %{realname}-%{realversion} -b1 -p1
 
+%if 0%{?centos_hs}
+# Restore Btrfs support for Hyperscale
+%patch1 -p1 -R
+%endif
+
 %build
 %{?with_python2:make PYTHON=%{__python2}}
 %{?with_python3:make PYTHON=%{__python3}}
@@ -212,6 +222,9 @@ configuration.
 %endif
 
 %changelog
+* Mon May 17 2021 Neal Gompa <ngompa@centosproject.org> - 3.2.2-11
+- Enable Btrfs for CentOS Hyperscale SIG
+
 * Mon Mar 08 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-10
 - apply directory's SELinux context to freshly created mount points
   Resolves: rhbz#1934076
