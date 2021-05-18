@@ -23,7 +23,7 @@ Version: 3.2.2
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 6%{?prerelease}%{?dist}
+Release: 10%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 Group: System Environment/Libraries
@@ -42,6 +42,15 @@ Patch7: 0008-set-allowed-disk-labels-for-s390x-as-standard-ones-plus-dasd.patch
 Patch8: 0009-Do-not-use-BlockDev-utils_have_kernel_module-to-check-for-modules.patch
 Patch9: 0010-Fix-name-resolution-for-MD-devices-and-partitions-on.patch
 Patch10: 0011-Fix-ignoring-disk-devices-with-parents-or-children.patch
+Patch11: 0012-xfs-grow-support.patch
+Patch12: 0013-Do-not-limit-swap-to-128-GiB.patch
+Patch13: 0014-Use-UnusableConfigurationError-for-patially-hidden-multipath-devices.patch
+Patch14: 0015-Fix-possible-UnicodeDecodeError-when-reading-model-f.patch
+Patch15: 0016-Basic-LVM-VDO-support.patch
+Patch16: 0017-Let-parted-fix-fixable-issues-with-partition-table.patch
+Patch17: 0018-Fix-possible-UnicodeDecodeError-when-reading-sysfs-a.patch
+Patch18: 0019-LVM-VDO-support.patch
+Patch19: 0020-apply-directory-s-SELinux-context-to-freshly-created.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -203,6 +212,32 @@ configuration.
 %endif
 
 %changelog
+* Mon Mar 08 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-10
+- apply directory's SELinux context to freshly created mount points
+  Resolves: rhbz#1934076
+
+* Tue Feb 9 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-9
+- LVM VDO support
+  Resolves: rhbz#1509337
+
+* Mon Jan 11 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-8
+- Let parted fix fixable issues with partition table
+  Resolves: rhbz#1846869
+- Fix possible UnicodeDecodeError when reading sysfs attributes
+  Resolves: rhbz#1849326
+
+* Wed Nov 18 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-7
+- Add support for XFS format grow
+  Resolves: rhbz#1862349
+- Do not limit swap to 128 GiB
+  Resolves: rhbz#1656485
+- Use UnusableConfigurationError for partially hidden multipath devices
+  Resolves: rhbz#1877052
+- Fix possible UnicodeDecodeError when reading model from sysfs
+  Resolves: rhbz#1849326
+- Add basic support for LVM VDO devices
+  Resolves: rhbz#1828745
+
 * Thu Aug 20 2020 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-6
 - Fix name resolution for MD devices and partitions on them
   Resolves: rhbz#1862904
