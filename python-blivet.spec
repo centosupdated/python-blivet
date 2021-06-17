@@ -19,28 +19,30 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: https://storageapis.wordpress.com/projects/blivet
-Version: 3.3.3
+Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 2%{?prerelease}%{?dist}
+Release: 1%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
 %global realversion %{version}%{?prerelease}
 Source0: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}.tar.gz
 Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}-tests.tar.gz
-
-%if 0%{?rhel} >= 9
-Patch0: 0001-remove-btrfs-plugin.patch
-%endif
+Patch0: 0001-force-lvm-cli-plugin.patch
+Patch1: 0002-remove-btrfs-plugin.patch
+Patch2: 0003-Revert-More-consistent-lvm-errors.patch
+Patch3: 0004-Revert-Terminology-cleanups.patch
+Patch4: 0005-Fix-unify-importing-mock-module-in-tests.patch
+Patch5: 0006-Fix-util.virt_detect-on-Xen.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
-%global partedver 1.8.1
+%global partedver 3.2
 %global pypartedver 3.10.4
 %global utillinuxver 2.15.1
-%global libblockdevver 2.19
+%global libblockdevver 2.24
 %global libbytesizever 0.3
 %global pyudevver 0.18
 
@@ -73,7 +75,7 @@ BuildRequires: gettext
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 
-Requires: python3
+%{?__python3:Requires: %{__python3}}
 Requires: python3-six
 Requires: python3-pyudev >= %{pyudevver}
 Requires: parted >= %{partedver}
@@ -196,6 +198,10 @@ configuration.
 %endif
 
 %changelog
+* Wed Jun 9 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-1
+- Rebase to latest upstream release 3.4.0
+  Resolves: rhbz#1964341
+
 * Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 1:3.3.3-2
 - Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
 
