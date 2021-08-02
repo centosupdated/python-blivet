@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 3%{?prerelease}%{?dist}
+Release: 4%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -38,6 +38,7 @@ Patch4: 0005-Fix-unify-importing-mock-module-in-tests.patch
 Patch5: 0006-Fix-util.virt_detect-on-Xen.patch
 Patch6: 0007-Fix-activating-old-style-LVM-snapshots.patch
 Patch7: 0008-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
+Patch8: 0009-Do-not-set-chunk-size-for-RAID1.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -200,6 +201,10 @@ configuration.
 %endif
 
 %changelog
+* Mon Aug 2 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-4
+- Do not set chunk size for RAID 1
+  Resolves: rhbz#1987176
+
 * Sat Jul 17 2021 Neal Gompa <ngompa@centosproject.org> - 3.4.0-3
 - Fix resolving devices with names that look like BIOS drive number
   Resolves: rhbz#1983310
