@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 5%{?prerelease}%{?dist}
+Release: 6%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -33,12 +33,13 @@ Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realver
 Patch0: 0001-force-lvm-cli-plugin.patch
 Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-Revert-More-consistent-lvm-errors.patch
-Patch3: 0004-Revert-Terminology-cleanups.patch
-Patch4: 0005-Fix-unify-importing-mock-module-in-tests.patch
-Patch5: 0006-Fix-util.virt_detect-on-Xen.patch
-Patch6: 0007-Fix-activating-old-style-LVM-snapshots.patch
-Patch7: 0008-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
-Patch8: 0009-Do-not-set-chunk-size-for-RAID1.patch
+Patch3: 0005-Fix-unify-importing-mock-module-in-tests.patch
+Patch4: 0006-Fix-util.virt_detect-on-Xen.patch
+Patch5: 0007-Fix-activating-old-style-LVM-snapshots.patch
+Patch6: 0008-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
+Patch7: 0009-Do-not-set-chunk-size-for-RAID1.patch
+Patch8: 0010-Fix-running-tests-in-gating.patch
+Patch9: 0011-Tell-LVM-to-ignore-the-new-devices-file-for-now.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -201,6 +202,14 @@ configuration.
 %endif
 
 %changelog
+* Wed Aug 11 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-6
+- Remove "Revert Terminology cleanups" patch
+  Resolves: rhbz#1990982
+- Fix running tests in gating
+  Resolves: rhbz#1990237
+- Opt out from using LVM devices file in 9 Beta
+  Resolves: rhbz#1984851
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 1:3.4.0-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
