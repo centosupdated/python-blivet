@@ -4,9 +4,8 @@
 set -e
 
 # Get path to blivet
-blivet_path=$(find /usr/ -path */site-packages/)
+blivet_path=$(find /usr/ -path */site-packages | tr '\n' ':')
 
 # Run upstream unit tests
 cd ./source/
-PYTHONPATH=$PYTHONPATH:$blivet_path python3 -m unittest discover -v -s ./tests/ -p '*_test.py'
-
+PYTHONPATH=$blivet_path python3 tests/run_tests.py
