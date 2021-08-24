@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 4%{?prerelease}%{?dist}
+Release: 5%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -37,6 +37,7 @@ Patch3: 0004-Revert-Terminology-cleanups.patch
 Patch4: 0005-Fix-activating-old-style-LVM-snapshots.patch
 Patch5: 0006-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
 Patch6: 0007-Do-not-set-chunk-size-for-RAID1.patch
+Patch7: 0008-Fix-running-tests-in-gating.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -199,6 +200,10 @@ configuration.
 %endif
 
 %changelog
+* Wed Aug 4 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-5
+- Fix running upstream test suite in gating
+  Resolves: rhbz#1990232
+
 * Mon Aug 2 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-4
 - Do not set chunk size for RAID 1
   Resolves: rhbz#1987170
