@@ -19,44 +19,32 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: https://storageapis.wordpress.com/projects/blivet
-Version: 3.2.2
+Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 9%{?prerelease}%{?dist}
+Release: 5%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
-Group: System Environment/Libraries
 %global realname blivet
 %global realversion %{version}%{?prerelease}
 Source0: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}.tar.gz
 Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realversion}-tests.tar.gz
 Patch0: 0001-force-lvm-cli.plugin
 Patch1: 0002-remove-btrfs-plugin.patch
-Patch2: 0003-Skip-test_mounting-for-filesystems-that-are-not-moun.patch
-Patch3: 0004-Add-extra-sleep-after-pvremove-call.patch
-Patch4: 0005-Round-down-to-nearest-MiB-value-when-writing-ks-parittion-info.ks
-Patch5: 0006-Blivet-RHEL-8.3-localization-update.patch
-Patch6: 0007-Do-not-use-FSAVAIL-and-FSUSE-options-when-running-lsblk.patch
-Patch7: 0008-set-allowed-disk-labels-for-s390x-as-standard-ones-plus-dasd.patch
-Patch8: 0009-Do-not-use-BlockDev-utils_have_kernel_module-to-check-for-modules.patch
-Patch9: 0010-Fix-name-resolution-for-MD-devices-and-partitions-on.patch
-Patch10: 0011-Fix-ignoring-disk-devices-with-parents-or-children.patch
-Patch11: 0012-xfs-grow-support.patch
-Patch12: 0013-Do-not-limit-swap-to-128-GiB.patch
-Patch13: 0014-Use-UnusableConfigurationError-for-patially-hidden-multipath-devices.patch
-Patch14: 0015-Fix-possible-UnicodeDecodeError-when-reading-model-f.patch
-Patch15: 0016-Basic-LVM-VDO-support.patch
-Patch16: 0017-Let-parted-fix-fixable-issues-with-partition-table.patch
-Patch17: 0018-Fix-possible-UnicodeDecodeError-when-reading-sysfs-a.patch
-Patch18: 0019-LVM-VDO-support.patch
+Patch2: 0003-Revert-More-consistent-lvm-errors.patch
+Patch3: 0004-Revert-Terminology-cleanups.patch
+Patch4: 0005-Fix-activating-old-style-LVM-snapshots.patch
+Patch5: 0006-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
+Patch6: 0007-Do-not-set-chunk-size-for-RAID1.patch
+Patch7: 0008-Fix-running-tests-in-gating.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
-%global partedver 1.8.1
+%global partedver 3.2
 %global pypartedver 3.10.4
 %global utillinuxver 2.15.1
-%global libblockdevver 2.19
+%global libblockdevver 2.24
 %global libbytesizever 0.3
 %global pyudevver 0.18
 
@@ -69,6 +57,7 @@ storage configuration.
 %package -n %{realname}-data
 Summary: Data for the %{realname} python module.
 
+BuildRequires: make
 BuildRequires: systemd
 
 Conflicts: python-blivet < 1:2.0.0
@@ -199,18 +188,38 @@ configuration.
 %if %{with python2}
 %files -n python2-%{realname}
 %license COPYING
-%doc README ChangeLog examples
+%doc README.md ChangeLog examples
 %{python2_sitelib}/*
 %endif
 
 %if %{with python3}
 %files -n python3-%{realname}
 %license COPYING
-%doc README ChangeLog examples
+%doc README.md ChangeLog examples
 %{python3_sitelib}/*
 %endif
 
 %changelog
+* Wed Aug 4 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-5
+- Fix running upstream test suite in gating
+  Resolves: rhbz#1990232
+
+* Mon Aug 2 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-4
+- Do not set chunk size for RAID 1
+  Resolves: rhbz#1987170
+
+* Wed Jul 21 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-3
+- Fix resolving devices with names that look like BIOS drive number
+  Resolves: rhbz#1983309
+
+* Wed Jul 7 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-2
+- Fix activating old style LVM snapshots
+  Resolves: rhbz#1961739
+
+* Wed May 5 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-1
+- Rebase to latest upstream release 3.4.0
+  Resolves: rhbz#1918357
+
 * Tue Feb 9 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.2.2-9
 - LVM VDO support
   Resolves: rhbz#1509337
