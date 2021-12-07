@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 8%{?prerelease}%{?dist}
+Release: 7%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -40,7 +40,6 @@ Patch6: 0008-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
 Patch7: 0009-Do-not-set-chunk-size-for-RAID1.patch
 Patch8: 0010-Fix-running-tests-in-gating.patch
 Patch9: 0011-Tell-LVM-to-ignore-the-new-devices-file-for-now.patch
-Patch10: 0012-PO-update.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -203,10 +202,6 @@ configuration.
 %endif
 
 %changelog
-* Mon Sep 13 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-8
-- Localization update for 8.5
-  Resolves: rhbz#1962116
-
 * Tue Aug 17 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-7
 - Fix script for running tests in gating
   Resolves:  rhbz#1990237
