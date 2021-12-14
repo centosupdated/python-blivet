@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 10%{?prerelease}%{?dist}
+Release: 11%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -43,6 +43,7 @@ Patch9: 0011-Tell-LVM-to-ignore-the-new-devices-file-for-now.patch
 Patch10: 0012-Improve-error-message-printed-for-missing-dependecie.patch
 Patch11: 0013-Use-bigger-chunk-size-for-thinpools-bigger-than-15.8.patch
 Patch12: 0014-LVM-devices-file-support.patch
+Patch13: 0015-iscsi-Replace-all-log_exception_info-calls-with-log.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -205,6 +206,10 @@ configuration.
 %endif
 
 %changelog
+* Tue Dec 14 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-11
+- Replace all log_exception_info calls with log.info
+  Resolves: rhbz#2028391
+
 * Thu Dec 09 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-10
 - Use LVM devices file instead of filter regex
   Resolves: rhbz#1967212
