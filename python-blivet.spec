@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 11%{?prerelease}%{?dist}
+Release: 12%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -44,6 +44,8 @@ Patch10: 0012-Improve-error-message-printed-for-missing-dependecie.patch
 Patch11: 0013-Use-bigger-chunk-size-for-thinpools-bigger-than-15.8.patch
 Patch12: 0014-LVM-devices-file-support.patch
 Patch13: 0015-iscsi-Replace-all-log_exception_info-calls-with-log.patch
+Patch14: 0016-Fix-log-message-for-the-LVM-devices-filter.patch
+Patch15: 0017-Exclude-unusable-disks-from-PartitionFactory.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -206,6 +208,12 @@ configuration.
 %endif
 
 %changelog
+* Tue Feb 01 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-12
+- Fix log message for the LVM devices filter
+  Resolves: rhbz#2034277
+- Exclude unusable disks from PartitionFactory
+  Resolves: rhbz#2017432
+
 * Tue Dec 14 2021 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-11
 - Replace all log_exception_info calls with log.info
   Resolves: rhbz#2028391
