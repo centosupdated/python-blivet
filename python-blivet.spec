@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 14%{?prerelease}%{?dist}
+Release: 15%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -52,6 +52,9 @@ Patch18: 0020-ActionDestroyDevice-should-not-obsolete-ActionRemove.patch
 Patch19: 0021-Correctly-set-vg_name-after-adding-removing-a-PV-fro.patch
 Patch20: 0022-Add-support-for-creating-LVM-cache-pools.patch
 Patch21: 0023-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
+Patch22: 0024-tests-Mark-fake-disks-in-test_get_related_disks-as-n.patch
+Patch23: 0025-Add-support-for-NPIV-enabled-zFCP-devices.patch
+Patch24: 0026-Add-a-very-simple-NVMe-module.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -214,6 +217,16 @@ configuration.
 %endif
 
 %changelog
+* Mon Jun 20 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-15
+- Add a very simple NVMe module
+  Resolves: rhbz#2073008
+- Add support for NPIV-enabled zFCP devices
+  Resolves: rhbz#1937030
+- Fix removing zFCP SCSI devices
+  Related: rhbz#1937030
+- tests: Mark "fake" disks in test_get_related_disks as non-existing
+  Resolves: rhbz#2062690
+
 * Thu Jun 02 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-14
 - Release version increase to fix RHEL upgrade path
   Related: rhbz#2081278
