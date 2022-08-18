@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 15%{?prerelease}%{?dist}
+Release: 16%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -55,6 +55,7 @@ Patch21: 0023-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
 Patch22: 0024-tests-Mark-fake-disks-in-test_get_related_disks-as-n.patch
 Patch23: 0025-Add-support-for-NPIV-enabled-zFCP-devices.patch
 Patch24: 0026-Add-a-very-simple-NVMe-module.patch
+Patch25: 0027-DDF-RAID-support-using-mdadm.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -217,6 +218,10 @@ configuration.
 %endif
 
 %changelog
+* Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-16
+- DDF RAID support using mdadm
+  Resolves: rhbz#2109030
+
 * Mon Jun 20 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-15
 - Add a very simple NVMe module
   Resolves: rhbz#2073008
