@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 12%{?prerelease}%{?dist}
+Release: 13%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -50,6 +50,7 @@ Patch16: 0017-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
 Patch17: 0018-Add-support-for-creating-LVM-cache-pools.patch
 Patch18: 0019-Fix-util.virt_detect-on-Xen.patch
 Patch19: 0020-Add-support-for-NPIV-enabled-zFCP-devices.patch
+Patch20: 0021-DDF-RAID-support-using-mdadm.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -212,6 +213,10 @@ configuration.
 %endif
 
 %changelog
+* Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-13
+- DDF RAID support using mdadm
+  Resolves: rhbz#2063791
+
 * Mon Jun 20 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-12
 - Add support for NPIV-enabled zFCP devices
   Resolves: rhbz#1497087
