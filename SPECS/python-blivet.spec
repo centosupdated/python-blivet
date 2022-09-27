@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 9%{?prerelease}%{?dist}
+Release: 13%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -42,6 +42,15 @@ Patch8: 0009-Improve-error-message-printed-for-missing-dependecie.patch
 Patch9: 0010-Use-bigger-chunk-size-for-thinpools-bigger-than-15.8.patch
 Patch10: 0011-iscsi-Replace-all-log_exception_info-calls-with-log.patch
 Patch11: 0012-PO-update.patch
+Patch12: 0013-Fix-getting-PV-info-in-LVMPhysicalVolume-from-the-ca.patch
+Patch13: 0014-Do-not-crash-when-changing-disklabel-on-disks-with-a.patch
+Patch14: 0015-ActionDestroyDevice-should-not-obsolete-ActionRemove.patch
+Patch15: 0016-Correctly-set-vg_name-after-adding-removing-a-PV-fro.patch
+Patch16: 0017-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
+Patch17: 0018-Add-support-for-creating-LVM-cache-pools.patch
+Patch18: 0019-Fix-util.virt_detect-on-Xen.patch
+Patch19: 0020-Add-support-for-NPIV-enabled-zFCP-devices.patch
+Patch20: 0021-DDF-RAID-support-using-mdadm.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -204,6 +213,32 @@ configuration.
 %endif
 
 %changelog
+* Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-13
+- DDF RAID support using mdadm
+  Resolves: rhbz#2063791
+
+* Mon Jun 20 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-12
+- Add support for NPIV-enabled zFCP devices
+  Resolves: rhbz#1497087
+
+* Thu Jun 02 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-11
+- Fix running gating tests on AWS/Xen machines
+  Resolves: rhbz#2093207
+
+* Thu Jun 02 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-10
+- Fix getting PV info in LVMPhysicalVolume from the cache
+  Resolves: rhbz#2079220
+- Do not crash when changing disklabel on disks with active devices
+  Resolves: rhbz#2078801
+- ActionDestroyDevice should not obsolete ActionRemoveMember
+  Resolves: rhbz#2076958
+- Correctly set vg_name after adding/removing a PV from a VG
+  Resolves: rhbz#2081276
+- Use LVM PV format current_size in LVMVolumeGroupDevice._remove
+  Related: rhbz#2081276
+- Add support for creating LVM cache pools
+  Resolves: rhbz#2055198
+
 * Thu Jan 10 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-9
 - Translation update
   Resolves: rhbz#2003050
