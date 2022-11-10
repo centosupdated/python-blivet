@@ -1,4 +1,4 @@
-From 42042e7fb6177d3cfe5568e358a38278925a2624 Mon Sep 17 00:00:00 2001
+From d8a8d96450bf0d3458671b9b7d23d972aa540396 Mon Sep 17 00:00:00 2001
 From: Vojtech Trefny <vtrefny@redhat.com>
 Date: Wed, 26 May 2021 12:27:34 +0200
 Subject: [PATCH] Revert "Terminology cleanups"
@@ -8,32 +8,32 @@ This reverts following commits:
 - 63c9c7165e5cdfa4a47dcf0ed9d717b71e7921f2
 - 8956b9af8a785ae25e0e7153d2ef0702ce2f567c
 ---
- blivet/devicefactory.py               | 24 +++++-----
- blivet/devices/dm.py                  |  9 +++-
- blivet/devices/loop.py                | 20 ++++----
- blivet/devices/luks.py                | 26 +++++-----
- blivet/errors.py                      |  2 +-
- blivet/partitioning.py                | 22 +++++++--
- blivet/populator/helpers/dm.py        |  4 +-
- blivet/populator/helpers/luks.py      |  4 +-
- blivet/populator/helpers/lvm.py       |  2 +-
- blivet/populator/helpers/mdraid.py    | 14 +++---
- blivet/populator/helpers/multipath.py |  8 ++--
- blivet/populator/populator.py         | 69 ++++++++++++++-------------
- blivet/threads.py                     |  3 +-
- blivet/udev.py                        | 34 ++++++-------
- tests/devicefactory_test.py           | 10 ++--
- tests/devices_test/size_test.py       |  6 +--
- tests/populator_test.py               | 34 ++++++-------
- tests/udev_test.py                    | 12 ++---
- tests/vmtests/vmbackedtestcase.py     |  2 +-
- 19 files changed, 168 insertions(+), 137 deletions(-)
+ blivet/devicefactory.py                       | 24 +++----
+ blivet/devices/dm.py                          |  9 ++-
+ blivet/devices/loop.py                        | 20 +++---
+ blivet/devices/luks.py                        | 26 ++++---
+ blivet/errors.py                              |  2 +-
+ blivet/partitioning.py                        | 22 +++++-
+ blivet/populator/helpers/dm.py                |  4 +-
+ blivet/populator/helpers/luks.py              |  4 +-
+ blivet/populator/helpers/lvm.py               |  2 +-
+ blivet/populator/helpers/mdraid.py            | 14 ++--
+ blivet/populator/helpers/multipath.py         |  8 +--
+ blivet/populator/populator.py                 | 67 ++++++++++---------
+ blivet/threads.py                             |  3 +-
+ blivet/udev.py                                | 34 +++++-----
+ tests/unit_tests/devicefactory_test.py        | 10 +--
+ .../devices_test/device_size_test.py          |  6 +-
+ tests/unit_tests/populator_test.py            | 34 +++++-----
+ tests/unit_tests/udev_test.py                 | 12 ++--
+ tests/vmtests/vmbackedtestcase.py             |  2 +-
+ 19 files changed, 167 insertions(+), 136 deletions(-)
 
 diff --git a/blivet/devicefactory.py b/blivet/devicefactory.py
-index 0f7fdfa1..f56bd9a3 100644
+index 6f460f6d..90082c28 100644
 --- a/blivet/devicefactory.py
 +++ b/blivet/devicefactory.py
-@@ -849,12 +849,12 @@ class DeviceFactory(object):
+@@ -859,12 +859,12 @@ class DeviceFactory(object):
                  parent_container.parents.remove(orig_device)
  
          if self.encrypted and isinstance(self.device, LUKSDevice) and \
@@ -50,7 +50,7 @@ index 0f7fdfa1..f56bd9a3 100644
  
      def _set_name(self):
          if not self.device_name:
-@@ -1173,11 +1173,11 @@ class PartitionSetFactory(PartitionFactory):
+@@ -1201,11 +1201,11 @@ class PartitionSetFactory(PartitionFactory):
                      container.parents.remove(member)
                  self.storage.destroy_device(member)
                  members.remove(member)
@@ -65,7 +65,7 @@ index 0f7fdfa1..f56bd9a3 100644
  
                  continue
  
-@@ -1199,10 +1199,10 @@ class PartitionSetFactory(PartitionFactory):
+@@ -1227,10 +1227,10 @@ class PartitionSetFactory(PartitionFactory):
  
                  continue
  
@@ -80,7 +80,7 @@ index 0f7fdfa1..f56bd9a3 100644
  
          ##
          # Prepare previously allocated member partitions for reallocation.
-@@ -1262,7 +1262,7 @@ class PartitionSetFactory(PartitionFactory):
+@@ -1290,7 +1290,7 @@ class PartitionSetFactory(PartitionFactory):
  
              if isinstance(member, LUKSDevice):
                  self.storage.destroy_device(member)
@@ -90,7 +90,7 @@ index 0f7fdfa1..f56bd9a3 100644
              self.storage.destroy_device(member)
  
 diff --git a/blivet/devices/dm.py b/blivet/devices/dm.py
-index 3529f61c..508a6f89 100644
+index 2f936170..ae25e8e6 100644
 --- a/blivet/devices/dm.py
 +++ b/blivet/devices/dm.py
 @@ -154,6 +154,11 @@ class DMDevice(StorageDevice):
@@ -178,7 +178,7 @@ index 0f4d7775..78f88d7d 100644
 +    def slave(self):
 +        return self.parents[0]
 diff --git a/blivet/devices/luks.py b/blivet/devices/luks.py
-index 5d6d6c65..555f1acd 100644
+index 2eb1f130..5ab840ea 100644
 --- a/blivet/devices/luks.py
 +++ b/blivet/devices/luks.py
 @@ -66,13 +66,17 @@ class LUKSDevice(DMCryptDevice):
@@ -270,10 +270,10 @@ index 5d6d6c65..555f1acd 100644
          super(LUKSDevice, self).populate_ksdata(data)
  
 diff --git a/blivet/errors.py b/blivet/errors.py
-index fd51283f..f6bf853a 100644
+index b886ffec..30c9921a 100644
 --- a/blivet/errors.py
 +++ b/blivet/errors.py
-@@ -192,7 +192,7 @@ class DeviceTreeError(StorageError):
+@@ -201,7 +201,7 @@ class DeviceTreeError(StorageError):
      pass
  
  
@@ -283,7 +283,7 @@ index fd51283f..f6bf853a 100644
  
  
 diff --git a/blivet/partitioning.py b/blivet/partitioning.py
-index 53f9cc3f..ca0a55d1 100644
+index ce77e4eb..2cd6554c 100644
 --- a/blivet/partitioning.py
 +++ b/blivet/partitioning.py
 @@ -32,7 +32,7 @@ import _ped
@@ -295,7 +295,7 @@ index 53f9cc3f..ca0a55d1 100644
  from .size import Size
  from .i18n import _
  from .util import stringize, unicodeize, compare
-@@ -1632,7 +1632,15 @@ class TotalSizeSet(object):
+@@ -1635,7 +1635,15 @@ class TotalSizeSet(object):
              :param size: the target combined size
              :type size: :class:`~.size.Size`
          """
@@ -312,7 +312,7 @@ index 53f9cc3f..ca0a55d1 100644
          self.size = size
  
          self.requests = []
-@@ -1670,7 +1678,15 @@ class SameSizeSet(object):
+@@ -1673,7 +1681,15 @@ class SameSizeSet(object):
              :keyword max_size: the maximum size for growable devices
              :type max_size: :class:`~.size.Size`
          """
@@ -330,10 +330,10 @@ index 53f9cc3f..ca0a55d1 100644
          self.grow = grow
          self.max_size = max_size
 diff --git a/blivet/populator/helpers/dm.py b/blivet/populator/helpers/dm.py
-index 30e99aa1..770736b0 100644
+index 4721390e..0ad065e2 100644
 --- a/blivet/populator/helpers/dm.py
 +++ b/blivet/populator/helpers/dm.py
-@@ -46,13 +46,13 @@ class DMDevicePopulator(DevicePopulator):
+@@ -47,13 +47,13 @@ class DMDevicePopulator(DevicePopulator):
          name = udev.device_get_name(self.data)
          log_method_call(self, name=name)
          sysfs_path = udev.device_get_sysfs_path(self.data)
@@ -350,7 +350,7 @@ index 30e99aa1..770736b0 100644
              device.controllable = False
              self._devicetree._add_device(device)
 diff --git a/blivet/populator/helpers/luks.py b/blivet/populator/helpers/luks.py
-index 52795a98..51488691 100644
+index 3221122a..9b5023f8 100644
 --- a/blivet/populator/helpers/luks.py
 +++ b/blivet/populator/helpers/luks.py
 @@ -43,7 +43,7 @@ class LUKSDevicePopulator(DevicePopulator):
@@ -368,14 +368,14 @@ index 52795a98..51488691 100644
      def run(self):
 -        parents = self._devicetree._add_parent_devices(self.data)
 +        parents = self._devicetree._add_slave_devices(self.data)
-         device = IntegrityDevice(udev.device_get_name(self.data),
-                                  sysfs_path=udev.device_get_sysfs_path(self.data),
-                                  parents=parents,
+         name = udev.device_get_name(self.data)
+ 
+         try:
 diff --git a/blivet/populator/helpers/lvm.py b/blivet/populator/helpers/lvm.py
-index c7adfa4e..b1626306 100644
+index 6ef2f417..b549e8d3 100644
 --- a/blivet/populator/helpers/lvm.py
 +++ b/blivet/populator/helpers/lvm.py
-@@ -57,7 +57,7 @@ class LVMDevicePopulator(DevicePopulator):
+@@ -58,7 +58,7 @@ class LVMDevicePopulator(DevicePopulator):
              log.warning("found non-vg device with name %s", vg_name)
              device = None
  
@@ -385,7 +385,7 @@ index c7adfa4e..b1626306 100644
          # LVM provides no means to resolve conflicts caused by duplicated VG
          # names, so we're just being optimistic here. Woo!
 diff --git a/blivet/populator/helpers/mdraid.py b/blivet/populator/helpers/mdraid.py
-index 3479e3f7..76aebf25 100644
+index a7602d20..9bec11ef 100644
 --- a/blivet/populator/helpers/mdraid.py
 +++ b/blivet/populator/helpers/mdraid.py
 @@ -31,7 +31,7 @@ from ... import udev
@@ -448,7 +448,7 @@ index 96c0a9ad..10c745bf 100644
  
          return device
 diff --git a/blivet/populator/populator.py b/blivet/populator/populator.py
-index 75bb1741..d252281d 100644
+index 3a419418..068270b2 100644
 --- a/blivet/populator/populator.py
 +++ b/blivet/populator/populator.py
 @@ -31,7 +31,7 @@ gi.require_version("BlockDev", "2.0")
@@ -549,17 +549,8 @@ index 75bb1741..d252281d 100644
  
      def _add_name(self, name):
          if name not in self.names:
-@@ -317,7 +318,7 @@ class PopulatorMixin(object):
-                 continue
- 
-             # Make sure lvm doesn't get confused by PVs that belong to
--            # incomplete VGs. We will remove the PVs from the reject list when/if
-+            # incomplete VGs. We will remove the PVs from the blacklist when/if
-             # the time comes to remove the incomplete VG and its PVs.
-             for pv in vg.pvs:
-                 lvm.lvm_cc_addFilterRejectRegexp(pv.name)
 diff --git a/blivet/threads.py b/blivet/threads.py
-index 7e6d3105..a70deb69 100644
+index 5e2dff3f..1a5cc6db 100644
 --- a/blivet/threads.py
 +++ b/blivet/threads.py
 @@ -63,11 +63,12 @@ class SynchronizedMeta(type):
@@ -577,7 +568,7 @@ index 7e6d3105..a70deb69 100644
              elif isinstance(obj, FunctionType):
                  obj = exclusive(obj)
 diff --git a/blivet/udev.py b/blivet/udev.py
-index a8297f3f..e1b67845 100644
+index efbc53d6..ddc49a37 100644
 --- a/blivet/udev.py
 +++ b/blivet/udev.py
 @@ -39,7 +39,7 @@ from gi.repository import BlockDev as blockdev
@@ -615,16 +606,16 @@ index a8297f3f..e1b67845 100644
              return True
  
      dev_path = "/sys/class/block/%s" % dev_name
-@@ -374,7 +374,7 @@ def device_is_disk(info):
-                  device_is_dm_lvm(info) or
+@@ -375,7 +375,7 @@ def device_is_disk(info):
                   device_is_dm_crypt(info) or
+                  device_is_dm_stratis(info) or
                   (device_is_md(info) and
 -                  (not device_get_md_container(info) and not all(device_is_disk(d) for d in device_get_parents(info))))))
 +                  (not device_get_md_container(info) and not all(device_is_disk(d) for d in device_get_slaves(info))))))
  
  
  def device_is_partition(info):
-@@ -453,18 +453,18 @@ def device_get_devname(info):
+@@ -454,18 +454,18 @@ def device_get_devname(info):
      return info.get('DEVNAME')
  
  
@@ -651,7 +642,7 @@ index a8297f3f..e1b67845 100644
  
  
  def device_get_holders(info):
-@@ -736,7 +736,7 @@ def device_get_partition_disk(info):
+@@ -742,7 +742,7 @@ def device_get_partition_disk(info):
      disk = None
      majorminor = info.get("ID_PART_ENTRY_DISK")
      sysfs_path = device_get_sysfs_path(info)
@@ -660,7 +651,7 @@ index a8297f3f..e1b67845 100644
      if majorminor:
          major, minor = majorminor.split(":")
          for device in get_devices():
-@@ -744,8 +744,8 @@ def device_get_partition_disk(info):
+@@ -750,8 +750,8 @@ def device_get_partition_disk(info):
                  disk = device_get_name(device)
                  break
      elif device_is_dm_partition(info):
@@ -671,11 +662,11 @@ index a8297f3f..e1b67845 100644
              if len(parents) == 1:
                  disk = resolve_devspec(parents[0].replace('!', '/'))
      else:
-diff --git a/tests/devicefactory_test.py b/tests/devicefactory_test.py
-index dc0d6408..dfd78a7a 100644
---- a/tests/devicefactory_test.py
-+++ b/tests/devicefactory_test.py
-@@ -112,9 +112,9 @@ class DeviceFactoryTestCase(unittest.TestCase):
+diff --git a/tests/unit_tests/devicefactory_test.py b/tests/unit_tests/devicefactory_test.py
+index ff6bcb9e..552aadc1 100644
+--- a/tests/unit_tests/devicefactory_test.py
++++ b/tests/unit_tests/devicefactory_test.py
+@@ -115,9 +115,9 @@ class DeviceFactoryTestCase(unittest.TestCase):
                           kwargs.get("encrypted", False) or
                           kwargs.get("container_encrypted", False))
          if kwargs.get("encrypted", False):
@@ -687,7 +678,7 @@ index dc0d6408..dfd78a7a 100644
                               kwargs.get("luks_sector_size", 0))
  
          self.assertTrue(set(device.disks).issubset(kwargs["disks"]))
-@@ -354,7 +354,7 @@ class LVMFactoryTestCase(DeviceFactoryTestCase):
+@@ -357,7 +357,7 @@ class LVMFactoryTestCase(DeviceFactoryTestCase):
          device = args[0]
  
          if kwargs.get("encrypted"):
@@ -696,7 +687,7 @@ index dc0d6408..dfd78a7a 100644
          else:
              container = device.container
  
-@@ -373,7 +373,7 @@ class LVMFactoryTestCase(DeviceFactoryTestCase):
+@@ -376,7 +376,7 @@ class LVMFactoryTestCase(DeviceFactoryTestCase):
              self.assertIsInstance(pv, member_class)
  
              if pv.encrypted:
@@ -705,7 +696,7 @@ index dc0d6408..dfd78a7a 100644
                                   kwargs.get("luks_version", crypto.DEFAULT_LUKS_VERSION))
  
      @patch("blivet.formats.lvmpv.LVMPhysicalVolume.formattable", return_value=True)
-@@ -589,7 +589,7 @@ class LVMThinPFactoryTestCase(LVMFactoryTestCase):
+@@ -592,7 +592,7 @@ class LVMThinPFactoryTestCase(LVMFactoryTestCase):
          device = args[0]
  
          if kwargs.get("encrypted", False):
@@ -714,10 +705,10 @@ index dc0d6408..dfd78a7a 100644
          else:
              thinlv = device
  
-diff --git a/tests/devices_test/size_test.py b/tests/devices_test/size_test.py
+diff --git a/tests/unit_tests/devices_test/device_size_test.py b/tests/unit_tests/devices_test/device_size_test.py
 index d0c0a3f4..a1efa86d 100644
---- a/tests/devices_test/size_test.py
-+++ b/tests/devices_test/size_test.py
+--- a/tests/unit_tests/devices_test/device_size_test.py
++++ b/tests/unit_tests/devices_test/device_size_test.py
 @@ -107,8 +107,8 @@ class LUKSDeviceSizeTest(StorageDeviceSizeTest):
  
      def _get_device(self, *args, **kwargs):
@@ -735,11 +726,11 @@ index d0c0a3f4..a1efa86d 100644
          self.assertEqual(dev.size, initial_size)
 -        self.assertEqual(dev.raw_device.size, initial_size + crypto.LUKS_METADATA_SIZE)
 +        self.assertEqual(dev.slave.size, initial_size + crypto.LUKS_METADATA_SIZE)
-diff --git a/tests/populator_test.py b/tests/populator_test.py
-index a7748a9d..531ec74b 100644
---- a/tests/populator_test.py
-+++ b/tests/populator_test.py
-@@ -81,7 +81,7 @@ class DMDevicePopulatorTestCase(PopulatorHelperTestCase):
+diff --git a/tests/unit_tests/populator_test.py b/tests/unit_tests/populator_test.py
+index 369fe878..7ba04bac 100644
+--- a/tests/unit_tests/populator_test.py
++++ b/tests/unit_tests/populator_test.py
+@@ -86,7 +86,7 @@ class DMDevicePopulatorTestCase(PopulatorHelperTestCase):
      @patch.object(DeviceTree, "get_device_by_name")
      @patch.object(DMDevice, "status", return_value=True)
      @patch.object(DMDevice, "update_sysfs_path")
@@ -748,7 +739,7 @@ index a7748a9d..531ec74b 100644
      @patch("blivet.udev.device_get_name")
      @patch("blivet.udev.device_get_sysfs_path", return_value=sentinel.sysfs_path)
      def test_run(self, *args):
-@@ -90,7 +90,7 @@ class DMDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -95,7 +95,7 @@ class DMDevicePopulatorTestCase(PopulatorHelperTestCase):
  
          devicetree = DeviceTree()
  
@@ -756,17 +747,17 @@ index a7748a9d..531ec74b 100644
 +        # The general case for dm devices is that adding the slave/parent devices
          # will result in the dm device itself being in the tree.
          device = Mock()
-         devicetree.get_device_by_name.return_value = device
-@@ -99,7 +99,7 @@ class DMDevicePopulatorTestCase(PopulatorHelperTestCase):
- 
+         device.id = 0
+@@ -106,7 +106,7 @@ class DMDevicePopulatorTestCase(PopulatorHelperTestCase):
          parent = Mock()
+         parent.id = 0
          parent.parents = []
 -        devicetree._add_parent_devices.return_value = [parent]
 +        devicetree._add_slave_devices.return_value = [parent]
          devicetree._add_device(parent)
          devicetree.get_device_by_name.return_value = None
          device_name = "dmdevice"
-@@ -228,7 +228,7 @@ class LVMDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -235,7 +235,7 @@ class LVMDevicePopulatorTestCase(PopulatorHelperTestCase):
          # could be the first helper class checked.
  
      @patch.object(DeviceTree, "get_device_by_name")
@@ -775,7 +766,7 @@ index a7748a9d..531ec74b 100644
      @patch("blivet.udev.device_get_name")
      @patch("blivet.udev.device_get_lv_vg_name")
      def test_run(self, *args):
-@@ -240,7 +240,7 @@ class LVMDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -247,7 +247,7 @@ class LVMDevicePopulatorTestCase(PopulatorHelperTestCase):
          devicetree = DeviceTree()
          data = Mock()
  
@@ -784,7 +775,7 @@ index a7748a9d..531ec74b 100644
          device_get_name.return_value = sentinel.lv_name
          devicetree.get_device_by_name.return_value = None
  
-@@ -260,7 +260,7 @@ class LVMDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -267,7 +267,7 @@ class LVMDevicePopulatorTestCase(PopulatorHelperTestCase):
               call(sentinel.vg_name),
               call(sentinel.lv_name)])
  
@@ -793,7 +784,7 @@ index a7748a9d..531ec74b 100644
          get_device_by_name.side_effect = None
          get_device_by_name.return_value = None
          self.assertEqual(helper.run(), None)
-@@ -625,7 +625,7 @@ class MDDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -639,7 +639,7 @@ class MDDevicePopulatorTestCase(PopulatorHelperTestCase):
          # could be the first helper class checked.
  
      @patch.object(DeviceTree, "get_device_by_name")
@@ -802,7 +793,7 @@ index a7748a9d..531ec74b 100644
      @patch("blivet.udev.device_get_name")
      @patch("blivet.udev.device_get_md_uuid")
      @patch("blivet.udev.device_get_md_name")
-@@ -636,7 +636,7 @@ class MDDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -650,7 +650,7 @@ class MDDevicePopulatorTestCase(PopulatorHelperTestCase):
  
          devicetree = DeviceTree()
  
@@ -811,7 +802,7 @@ index a7748a9d..531ec74b 100644
          data = Mock()
          device = Mock()
          device.parents = []
-@@ -699,12 +699,12 @@ class MultipathDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -713,12 +713,12 @@ class MultipathDevicePopulatorTestCase(PopulatorHelperTestCase):
          # could be the first helper class checked.
  
      @patch("blivet.udev.device_get_sysfs_path")
@@ -826,20 +817,20 @@ index a7748a9d..531ec74b 100644
  
          devicetree = DeviceTree()
          # set up some fake udev data to verify handling of specific entries
-@@ -719,13 +719,13 @@ class MultipathDevicePopulatorTestCase(PopulatorHelperTestCase):
+@@ -733,13 +733,13 @@ class MultipathDevicePopulatorTestCase(PopulatorHelperTestCase):
  
          device_name = "mpathtest"
          device_get_name.return_value = device_name
--        parent_1 = Mock(tags=set(), wwn=wwn[2:])
+-        parent_1 = Mock(tags=set(), wwn=wwn[2:], id=0)
 -        parent_1.parents = []
--        parent_2 = Mock(tags=set(), wwn=wwn[2:])
+-        parent_2 = Mock(tags=set(), wwn=wwn[2:], id=0)
 -        parent_2.parents = []
 -        devicetree._add_device(parent_1)
 -        devicetree._add_device(parent_2)
 -        add_parent_devices.return_value = [parent_1, parent_2]
-+        slave_1 = Mock(tags=set(), wwn=wwn[2:])
++        slave_1 = Mock(tags=set(), wwn=wwn[2:], id=0)
 +        slave_1.parents = []
-+        slave_2 = Mock(tags=set(), wwn=wwn[2:])
++        slave_2 = Mock(tags=set(), wwn=wwn[2:], id=0)
 +        slave_2.parents = []
 +        devicetree._add_device(slave_1)
 +        devicetree._add_device(slave_2)
@@ -847,11 +838,11 @@ index a7748a9d..531ec74b 100644
  
          helper = self.helper_class(devicetree, data)
  
-diff --git a/tests/udev_test.py b/tests/udev_test.py
-index f9b10620..d30a647b 100644
---- a/tests/udev_test.py
-+++ b/tests/udev_test.py
-@@ -45,11 +45,11 @@ class UdevTest(unittest.TestCase):
+diff --git a/tests/unit_tests/udev_test.py b/tests/unit_tests/udev_test.py
+index b208efa8..ebcd59e2 100644
+--- a/tests/unit_tests/udev_test.py
++++ b/tests/unit_tests/udev_test.py
+@@ -49,11 +49,11 @@ class UdevTest(unittest.TestCase):
      @mock.patch('blivet.udev.device_is_dm_crypt', return_value=False)
      @mock.patch('blivet.udev.device_is_md')
      @mock.patch('blivet.udev.device_get_md_container')
@@ -865,7 +856,7 @@ index f9b10620..d30a647b 100644
  
          disk_parents = [dict(DEVTYPE="disk", SYS_PATH='/fake/path/2'),
                          dict(DEVTYPE="disk", SYS_PATH='/fake/path/3')]
-@@ -64,20 +64,20 @@ class UdevTest(unittest.TestCase):
+@@ -68,20 +68,20 @@ class UdevTest(unittest.TestCase):
          # Intel FW RAID (MD RAID w/ container layer)
          # device_get_container will return some mock value which will evaluate to True
          device_get_md_container.return_value = mock.sentinel.md_container
@@ -904,5 +895,5 @@ index 797bac85..6255104f 100644
          #
          # create disk images
 -- 
-2.31.1
+2.38.1
 

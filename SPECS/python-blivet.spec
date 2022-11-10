@@ -19,11 +19,11 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: https://storageapis.wordpress.com/projects/blivet
-Version: 3.4.0
+Version: 3.6.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 13%{?prerelease}%{?dist}
+Release: 3%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -34,23 +34,12 @@ Patch0: 0001-force-lvm-cli.plugin
 Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-Revert-More-consistent-lvm-errors.patch
 Patch3: 0004-Revert-Terminology-cleanups.patch
-Patch4: 0005-Fix-activating-old-style-LVM-snapshots.patch
-Patch5: 0006-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
-Patch6: 0007-Do-not-set-chunk-size-for-RAID1.patch
-Patch7: 0008-Fix-running-tests-in-gating.patch
-Patch8: 0009-Improve-error-message-printed-for-missing-dependecie.patch
-Patch9: 0010-Use-bigger-chunk-size-for-thinpools-bigger-than-15.8.patch
-Patch10: 0011-iscsi-Replace-all-log_exception_info-calls-with-log.patch
-Patch11: 0012-PO-update.patch
-Patch12: 0013-Fix-getting-PV-info-in-LVMPhysicalVolume-from-the-ca.patch
-Patch13: 0014-Do-not-crash-when-changing-disklabel-on-disks-with-a.patch
-Patch14: 0015-ActionDestroyDevice-should-not-obsolete-ActionRemove.patch
-Patch15: 0016-Correctly-set-vg_name-after-adding-removing-a-PV-fro.patch
-Patch16: 0017-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
-Patch17: 0018-Add-support-for-creating-LVM-cache-pools.patch
-Patch18: 0019-Fix-util.virt_detect-on-Xen.patch
-Patch19: 0020-Add-support-for-NPIV-enabled-zFCP-devices.patch
-Patch20: 0021-DDF-RAID-support-using-mdadm.patch
+Patch4: 0005-DDF-RAID-support-using-mdadm.patch
+Patch5: 0006-Revert-Remove-the-Blivet.roots-attribute.patch
+Patch6: 0007-Fix-potential-AttributeError-when-getting-stratis-bl.patch
+Patch7: 0008-tests-Skip-XFS-resize-test-on-CentOS-RHEL-8.patch
+Patch8: 0009-Revert-Adjust-to-new-XFS-min-size.patch
+Patch9: 0010-Catch-BlockDevNotImplementedError-for-btrfs-plugin-c.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -213,6 +202,20 @@ configuration.
 %endif
 
 %changelog
+* Thu Nov 03 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-3
+- Catch BlockDevNotImplementedError for btrfs plugin calls
+  Resolves: rhbz#2139169
+- Revert "Adjust to new XFS min size"
+  Resolves: rhbz#2139187
+
+* Fri Oct 21 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-2
+- Skip XFS resize test on CentOS/RHEL 8
+  Related: rhbz#2123712
+
+* Fri Oct 21 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-1
+- Rebase to the latest upstream release 3.6.0
+  Resolves: rhbz#2123712
+
 * Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-13
 - DDF RAID support using mdadm
   Resolves: rhbz#2063791
@@ -239,7 +242,7 @@ configuration.
 - Add support for creating LVM cache pools
   Resolves: rhbz#2055198
 
-* Thu Jan 10 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-9
+* Mon Jan 10 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-9
 - Translation update
   Resolves: rhbz#2003050
 
