@@ -23,7 +23,7 @@ Version: 3.4.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 13%{?prerelease}%{?dist}
+Release: 16%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -46,7 +46,16 @@ Patch12: 0014-LVM-devices-file-support.patch
 Patch13: 0015-iscsi-Replace-all-log_exception_info-calls-with-log.patch
 Patch14: 0016-Fix-log-message-for-the-LVM-devices-filter.patch
 Patch15: 0017-Exclude-unusable-disks-from-PartitionFactory.patch
-Patch16: 0018-PO-update.patch
+Patch16: 0018-Fix-getting-PV-info-in-LVMPhysicalVolume-from-the-ca.patch
+Patch17: 0019-Do-not-crash-when-changing-disklabel-on-disks-with-a.patch
+Patch18: 0020-ActionDestroyDevice-should-not-obsolete-ActionRemove.patch
+Patch19: 0021-Correctly-set-vg_name-after-adding-removing-a-PV-fro.patch
+Patch20: 0022-Add-support-for-creating-LVM-cache-pools.patch
+Patch21: 0023-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
+Patch22: 0024-tests-Mark-fake-disks-in-test_get_related_disks-as-n.patch
+Patch23: 0025-Add-support-for-NPIV-enabled-zFCP-devices.patch
+Patch24: 0026-Add-a-very-simple-NVMe-module.patch
+Patch25: 0027-DDF-RAID-support-using-mdadm.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -209,9 +218,37 @@ configuration.
 %endif
 
 %changelog
-* Mon Mar 07 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-13
-- RHEL 9.0 GA Localization
-  Resolves: rhbz#2017378
+* Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-16
+- DDF RAID support using mdadm
+  Resolves: rhbz#2109030
+
+* Mon Jun 20 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-15
+- Add a very simple NVMe module
+  Resolves: rhbz#2073008
+- Add support for NPIV-enabled zFCP devices
+  Resolves: rhbz#1937030
+- Fix removing zFCP SCSI devices
+  Related: rhbz#1937030
+- tests: Mark "fake" disks in test_get_related_disks as non-existing
+  Resolves: rhbz#2062690
+
+* Thu Jun 02 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-14
+- Release version increase to fix RHEL upgrade path
+  Related: rhbz#2081278
+
+* Thu Jun 02 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-13
+- Fix getting PV info in LVMPhysicalVolume from the cache
+  Resolves: rhbz#2079221
+- Do not crash when changing disklabel on disks with active devices
+  Resolves: rhbz#2078803
+- ActionDestroyDevice should not obsolete ActionRemoveMember
+  Resolves: rhbz#2076956
+- Correctly set vg_name after adding/removing a PV from a VG
+  Resolves: rhbz#2081278
+- Add support for creating LVM cache pools
+  Resolves: rhbz#2055200
+- Use LVM PV format current_size in LVMVolumeGroupDevice._remove
+  Related: rhbz#2081278
 
 * Tue Feb 01 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-12
 - Fix log message for the LVM devices filter
