@@ -1,4 +1,4 @@
-From 2f90040ff66eacc9715e370cd49ffb72d8d1f36f Mon Sep 17 00:00:00 2001
+From 2759aaa9cbee38f80819bc136bb893184429380c Mon Sep 17 00:00:00 2001
 From: Vojtech Trefny <vtrefny@redhat.com>
 Date: Wed, 11 Jul 2018 15:36:24 +0200
 Subject: [PATCH] Force command line based libblockdev LVM plugin
@@ -8,7 +8,7 @@ Subject: [PATCH] Force command line based libblockdev LVM plugin
  1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/blivet/__init__.py b/blivet/__init__.py
-index c5a75bb..cb75917 100644
+index dd8d0f54..62cc539a 100644
 --- a/blivet/__init__.py
 +++ b/blivet/__init__.py
 @@ -63,11 +63,16 @@ gi.require_version("BlockDev", "2.0")
@@ -31,5 +31,5 @@ index c5a75bb..cb75917 100644
      # do not check for dependencies during libblockdev initializtion, do runtime
      # checks instead
 -- 
-1.8.3.1
+2.37.3
 

@@ -1,19 +1,19 @@
-From 3a42d9e2afdf04dbbfd2c507f5b2392193fda25b Mon Sep 17 00:00:00 2001
+From b9021fde8ccdd14cbe192b6597f7ca350b4bb585 Mon Sep 17 00:00:00 2001
 From: Vojtech Trefny <vtrefny@redhat.com>
 Date: Wed, 26 May 2021 12:15:54 +0200
 Subject: [PATCH] Revert "More consistent lvm errors (API break)"
 
 This reverts commit 49ec071c6d0673224a0774d613904387c52c7381.
 ---
- blivet/devices/lvm.py          | 72 +++++++++++++++++-----------------
- tests/devices_test/lvm_test.py | 14 +++----
+ blivet/devices/lvm.py                     | 72 +++++++++++------------
+ tests/unit_tests/devices_test/lvm_test.py | 14 ++---
  2 files changed, 43 insertions(+), 43 deletions(-)
 
 diff --git a/blivet/devices/lvm.py b/blivet/devices/lvm.py
-index a55515fc..6d23bfba 100644
+index 38e49e18..b8595d63 100644
 --- a/blivet/devices/lvm.py
 +++ b/blivet/devices/lvm.py
-@@ -307,7 +307,7 @@ class LVMVolumeGroupDevice(ContainerDevice):
+@@ -304,7 +304,7 @@ class LVMVolumeGroupDevice(ContainerDevice):
      def _add_log_vol(self, lv):
          """ Add an LV to this VG. """
          if lv in self._lvs:
@@ -22,7 +22,7 @@ index a55515fc..6d23bfba 100644
  
          # verify we have the space, then add it
          # do not verify for growing vg (because of ks)
-@@ -340,7 +340,7 @@ class LVMVolumeGroupDevice(ContainerDevice):
+@@ -337,7 +337,7 @@ class LVMVolumeGroupDevice(ContainerDevice):
      def _remove_log_vol(self, lv):
          """ Remove an LV from this VG. """
          if lv not in self.lvs:
@@ -31,7 +31,7 @@ index a55515fc..6d23bfba 100644
  
          self._lvs.remove(lv)
  
-@@ -415,7 +415,7 @@ class LVMVolumeGroupDevice(ContainerDevice):
+@@ -430,7 +430,7 @@ class LVMVolumeGroupDevice(ContainerDevice):
      @thpool_reserve.setter
      def thpool_reserve(self, value):
          if value is not None and not isinstance(value, ThPoolReserveSpec):
@@ -40,8 +40,8 @@ index a55515fc..6d23bfba 100644
          self._thpool_reserve = value
  
      @property
-@@ -646,14 +646,14 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
-             if seg_type not in [None, "linear", "thin", "thin-pool", "cache", "vdo-pool", "vdo"] + lvm.raid_seg_types:
+@@ -665,14 +665,14 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
+             if seg_type not in [None, "linear", "thin", "thin-pool", "cache", "vdo-pool", "vdo", "cache-pool"] + lvm.raid_seg_types:
                  raise ValueError("Invalid or unsupported segment type: %s" % seg_type)
              if seg_type and seg_type in lvm.raid_seg_types and not pvs:
 -                raise errors.DeviceError("List of PVs has to be given for every non-linear LV")
@@ -60,7 +60,7 @@ index a55515fc..6d23bfba 100644
  
          # When this device's format is set in the superclass constructor it will
          # try to access self.snapshots.
-@@ -702,13 +702,13 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
+@@ -721,13 +721,13 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
          self._from_lvs = from_lvs
          if self._from_lvs:
              if exists:
@@ -78,7 +78,7 @@ index a55515fc..6d23bfba 100644
  
          self._cache = None
          if cache_request and not self.exists:
-@@ -723,13 +723,13 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
+@@ -746,13 +746,13 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
              elif isinstance(pv_spec, StorageDevice):
                  self._pv_specs.append(LVPVSpec(pv_spec, Size(0)))
              else:
@@ -94,7 +94,7 @@ index a55515fc..6d23bfba 100644
          if self._pv_specs:
              self._assign_pv_space()
  
-@@ -1072,7 +1072,7 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
+@@ -1130,7 +1130,7 @@ class LVMLogicalVolumeBase(DMDevice, RaidDevice):
          else:
              msg = "the specified internal LV '%s' doesn't belong to this LV ('%s')" % (int_lv.lv_name,
                                                                                         self.name)
@@ -103,7 +103,7 @@ index a55515fc..6d23bfba 100644
  
      def populate_ksdata(self, data):
          super(LVMLogicalVolumeBase, self).populate_ksdata(data)
-@@ -1171,7 +1171,7 @@ class LVMInternalLogicalVolumeMixin(object):
+@@ -1229,7 +1229,7 @@ class LVMInternalLogicalVolumeMixin(object):
      def _init_check(self):
          # an internal LV should have no parents
          if self._parent_lv and self._parents:
@@ -112,7 +112,7 @@ index a55515fc..6d23bfba 100644
  
      @property
      def is_internal_lv(self):
-@@ -1231,7 +1231,7 @@ class LVMInternalLogicalVolumeMixin(object):
+@@ -1289,7 +1289,7 @@ class LVMInternalLogicalVolumeMixin(object):
  
      @readonly.setter
      def readonly(self, value):  # pylint: disable=unused-argument
@@ -121,7 +121,7 @@ index a55515fc..6d23bfba 100644
  
      @property
      def type(self):
-@@ -1267,7 +1267,7 @@ class LVMInternalLogicalVolumeMixin(object):
+@@ -1325,7 +1325,7 @@ class LVMInternalLogicalVolumeMixin(object):
      def _check_parents(self):
          # an internal LV should have no parents
          if self._parents:
@@ -130,7 +130,7 @@ index a55515fc..6d23bfba 100644
  
      def _add_to_parents(self):
          # nothing to do here, an internal LV has no parents (in the DeviceTree's
-@@ -1277,13 +1277,13 @@ class LVMInternalLogicalVolumeMixin(object):
+@@ -1335,13 +1335,13 @@ class LVMInternalLogicalVolumeMixin(object):
      # internal LVs follow different rules limitting size
      def _set_size(self, newsize):
          if not isinstance(newsize, Size):
@@ -146,7 +146,7 @@ index a55515fc..6d23bfba 100644
          else:
              # same rules apply as for any other LV
              raise NotTypeSpecific()
-@@ -1361,18 +1361,18 @@ class LVMSnapshotMixin(object):
+@@ -1419,18 +1419,18 @@ class LVMSnapshotMixin(object):
              return
  
          if self.origin and not isinstance(self.origin, LVMLogicalVolumeDevice):
@@ -169,7 +169,7 @@ index a55515fc..6d23bfba 100644
  
      @property
      def is_snapshot_lv(self):
-@@ -1544,7 +1544,7 @@ class LVMThinPoolMixin(object):
+@@ -1606,7 +1606,7 @@ class LVMThinPoolMixin(object):
      def _check_from_lvs(self):
          if self._from_lvs:
              if len(self._from_lvs) != 2:
@@ -178,7 +178,7 @@ index a55515fc..6d23bfba 100644
  
      def _convert_from_lvs(self):
          data_lv, metadata_lv = self._from_lvs
-@@ -1590,7 +1590,7 @@ class LVMThinPoolMixin(object):
+@@ -1652,7 +1652,7 @@ class LVMThinPoolMixin(object):
      def _add_log_vol(self, lv):
          """ Add an LV to this pool. """
          if lv in self._lvs:
@@ -187,7 +187,7 @@ index a55515fc..6d23bfba 100644
  
          # TODO: add some checking to prevent overcommit for preexisting
          self.vg._add_log_vol(lv)
-@@ -1601,7 +1601,7 @@ class LVMThinPoolMixin(object):
+@@ -1663,7 +1663,7 @@ class LVMThinPoolMixin(object):
      def _remove_log_vol(self, lv):
          """ Remove an LV from this pool. """
          if lv not in self._lvs:
@@ -196,7 +196,7 @@ index a55515fc..6d23bfba 100644
  
          self._lvs.remove(lv)
          self.vg._remove_log_vol(lv)
-@@ -1711,14 +1711,14 @@ class LVMThinLogicalVolumeMixin(object):
+@@ -1772,14 +1772,14 @@ class LVMThinLogicalVolumeMixin(object):
          """Check that this device has parents as expected"""
          if isinstance(self.parents, (list, ParentList)):
              if len(self.parents) != 1:
@@ -213,7 +213,7 @@ index a55515fc..6d23bfba 100644
  
      @property
      def is_thin_lv(self):
-@@ -1755,7 +1755,7 @@ class LVMThinLogicalVolumeMixin(object):
+@@ -1816,7 +1816,7 @@ class LVMThinLogicalVolumeMixin(object):
  
      def _set_size(self, newsize):
          if not isinstance(newsize, Size):
@@ -222,7 +222,7 @@ index a55515fc..6d23bfba 100644
  
          newsize = self.vg.align(newsize)
          newsize = self.vg.align(util.numeric_type(newsize))
-@@ -2229,7 +2229,7 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
+@@ -2499,7 +2499,7 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
              container = self.parents
  
          if not isinstance(container, LVMVolumeGroupDevice):
@@ -231,7 +231,7 @@ index a55515fc..6d23bfba 100644
  
      @type_specific
      def _add_to_parents(self):
-@@ -2240,12 +2240,12 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
+@@ -2510,12 +2510,12 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
      @type_specific
      def _check_from_lvs(self):
          """Check the LVs to create this LV from"""
@@ -246,7 +246,7 @@ index a55515fc..6d23bfba 100644
  
      @property
      def external_dependencies(self):
-@@ -2265,7 +2265,7 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
+@@ -2535,7 +2535,7 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
      @type_specific
      def _set_size(self, newsize):
          if not isinstance(newsize, Size):
@@ -255,7 +255,7 @@ index a55515fc..6d23bfba 100644
  
          newsize = self.vg.align(newsize)
          log.debug("trying to set lv %s size to %s", self.name, newsize)
-@@ -2274,7 +2274,7 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
+@@ -2544,7 +2544,7 @@ class LVMLogicalVolumeDevice(LVMLogicalVolumeBase, LVMInternalLogicalVolumeMixin
          # space for it. A similar reasoning applies to shrinking the LV.
          if not self.exists and newsize > self.size and newsize > self.vg.free_space + self.vg_space_used:
              log.error("failed to set size: %s short", newsize - (self.vg.free_space + self.vg_space_used))
@@ -264,7 +264,7 @@ index a55515fc..6d23bfba 100644
  
          LVMLogicalVolumeBase._set_size(self, newsize)
  
-@@ -2622,7 +2622,7 @@ class LVMCache(Cache):
+@@ -2910,7 +2910,7 @@ class LVMCache(Cache):
                  spec.size = spec.pv.format.free
                  space_to_assign -= spec.pv.format.free
          if space_to_assign > 0:
@@ -273,11 +273,11 @@ index a55515fc..6d23bfba 100644
  
      @property
      def size(self):
-diff --git a/tests/devices_test/lvm_test.py b/tests/devices_test/lvm_test.py
-index 670c91c9..4156d0bf 100644
---- a/tests/devices_test/lvm_test.py
-+++ b/tests/devices_test/lvm_test.py
-@@ -36,10 +36,10 @@ class LVMDeviceTest(unittest.TestCase):
+diff --git a/tests/unit_tests/devices_test/lvm_test.py b/tests/unit_tests/devices_test/lvm_test.py
+index 47613fdc..995c2da4 100644
+--- a/tests/unit_tests/devices_test/lvm_test.py
++++ b/tests/unit_tests/devices_test/lvm_test.py
+@@ -32,10 +32,10 @@ class LVMDeviceTest(unittest.TestCase):
          lv = LVMLogicalVolumeDevice("testlv", parents=[vg],
                                      fmt=blivet.formats.get_format("xfs"))
  
@@ -290,7 +290,7 @@ index 670c91c9..4156d0bf 100644
              LVMLogicalVolumeDevice("snap1", parents=[vg], vorigin=True)
  
          lv.exists = True
-@@ -64,7 +64,7 @@ class LVMDeviceTest(unittest.TestCase):
+@@ -60,7 +60,7 @@ class LVMDeviceTest(unittest.TestCase):
          pool = LVMLogicalVolumeDevice("pool1", parents=[vg], size=Size("500 MiB"), seg_type="thin-pool")
          thinlv = LVMLogicalVolumeDevice("thinlv", parents=[pool], size=Size("200 MiB"), seg_type="thin")
  
@@ -299,7 +299,7 @@ index 670c91c9..4156d0bf 100644
              LVMLogicalVolumeDevice("snap1", parents=[pool], origin=pv, seg_type="thin")
  
          # now make the constructor succeed so we can test some properties
-@@ -258,21 +258,21 @@ class LVMDeviceTest(unittest.TestCase):
+@@ -310,21 +310,21 @@ class LVMDeviceTest(unittest.TestCase):
          vg = LVMVolumeGroupDevice("testvg", parents=[pv, pv2])
  
          # pvs have to be specified for non-linear LVs
@@ -326,5 +326,5 @@ index 670c91c9..4156d0bf 100644
              pv_spec2 = LVPVSpec(pv2, Size("250 MiB"))
              lv = LVMLogicalVolumeDevice("testlv", parents=[vg], size=Size("512 MiB"),
 -- 
-2.31.1
+2.37.3
 

@@ -19,11 +19,11 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: https://storageapis.wordpress.com/projects/blivet
-Version: 3.4.0
+Version: 3.6.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 11.1%{?prerelease}%{?dist}
+Release: 5%{?prerelease}%{?dist}.1
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -33,17 +33,17 @@ Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realver
 Patch0: 0001-force-lvm-cli-plugin.patch
 Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-Revert-More-consistent-lvm-errors.patch
-Patch3: 0005-Fix-unify-importing-mock-module-in-tests.patch
-Patch4: 0006-Fix-util.virt_detect-on-Xen.patch
-Patch5: 0007-Fix-activating-old-style-LVM-snapshots.patch
-Patch6: 0008-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
-Patch7: 0009-Do-not-set-chunk-size-for-RAID1.patch
-Patch8: 0010-Fix-running-tests-in-gating.patch
-Patch9: 0011-Tell-LVM-to-ignore-the-new-devices-file-for-now.patch
-Patch10: 0012-Improve-error-message-printed-for-missing-dependecie.patch
-Patch11: 0013-Use-bigger-chunk-size-for-thinpools-bigger-than-15.8.patch
-Patch12: 0014-LVM-devices-file-support.patch
-Patch13: 0015-iscsi-Replace-all-log_exception_info-calls-with-log.patch
+Patch3: 0004-DDF-RAID-support-using-mdadm.patch
+Patch4: 0005-Revert-Remove-the-Blivet.roots-attribute.patch
+Patch5: 0006-Fix-potential-AttributeError-when-getting-stratis-bl.patch
+Patch6: 0007-tests-Skip-XFS-resize-test-on-CentOS-RHEL-9.patch
+Patch7: 0008-Revert-Adjust-to-new-XFS-min-size.patch
+Patch8: 0009-Catch-BlockDevNotImplementedError-for-btrfs-plugin-c.patch
+Patch9: 0010-Add-basic-support-for-NVMe-and-NVMe-Fabrics-devices.patch
+Patch10: 0011-Default-to-encryption-sector-size-512-for-LUKS-devic.patch
+
+# Hyperscale changes
+Patch20001: 20001-reenable-btrfs-plugin.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -151,6 +151,7 @@ Recommends: libblockdev-lvm >= %{libblockdevver}
 Recommends: libblockdev-mdraid >= %{libblockdevver}
 Recommends: libblockdev-mpath >= %{libblockdevver}
 Recommends: libblockdev-nvdimm >= %{libblockdevver}
+Recommends: libblockdev-nvme >= %{libblockdevver}
 Recommends: libblockdev-part >= %{libblockdevver}
 Recommends: libblockdev-swap >= %{libblockdevver}
 Recommends: libblockdev-s390 >= %{libblockdevver}
@@ -174,11 +175,6 @@ configuration.
 %prep
 %autosetup -n %{realname}-%{realversion} -N
 %autosetup -n %{realname}-%{realversion} -b1 -p1
-
-%if 0%{?centos_hs}
-# Restore Btrfs support for Hyperscale
-%patch1 -p1 -R
-%endif
 
 %build
 %{?with_python2:make PYTHON=%{__python2}}
@@ -211,6 +207,71 @@ configuration.
 %endif
 
 %changelog
+* Fri Mar 03 2023 Michel Alexandre Salim <salimma@centosproject.org> - 3.6.0-5.1
+- Enable Btrfs for CentOS Hyperscale SIG
+
+* Thu Jan 19 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-5
+- Default to encryption sector size 512 for LUKS devices
+  Resolves: rhbz#2103800
+
+* Tue Dec 13 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-4
+- Add basic support for NVMe and NVMe Fabrics devices
+  Resolves: rhbz#2123337
+
+* Thu Nov 03 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-3
+- Catch BlockDevNotImplementedError for btrfs plugin calls
+  Resolves: rhbz#2139166
+- Revert "Adjust to new XFS min size"
+  Resolves: rhbz#2139189
+
+* Thu Oct 20 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-2
+- Fix potential AttributeError when getting stratis blockdev info
+  Related: rhbz#2123711
+- tests: Skip XFS resize test on CentOS/RHEL 9
+  Related: rhbz#2123711
+
+* Thu Oct 13 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-1
+- Rebase to the latest upstream release 3.6.0
+  Resolves: rhbz#2123711
+
+* Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-16
+- DDF RAID support using mdadm
+  Resolves: rhbz#2109030
+
+* Mon Jun 20 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-15
+- Add a very simple NVMe module
+  Resolves: rhbz#2073008
+- Add support for NPIV-enabled zFCP devices
+  Resolves: rhbz#1937030
+- Fix removing zFCP SCSI devices
+  Related: rhbz#1937030
+- tests: Mark "fake" disks in test_get_related_disks as non-existing
+  Resolves: rhbz#2062690
+
+* Thu Jun 02 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-14
+- Release version increase to fix RHEL upgrade path
+  Related: rhbz#2081278
+
+* Thu Jun 02 2022 Jan Pokorny <japokorn@redhat.com> - 3.4.0-13
+- Fix getting PV info in LVMPhysicalVolume from the cache
+  Resolves: rhbz#2079221
+- Do not crash when changing disklabel on disks with active devices
+  Resolves: rhbz#2078803
+- ActionDestroyDevice should not obsolete ActionRemoveMember
+  Resolves: rhbz#2076956
+- Correctly set vg_name after adding/removing a PV from a VG
+  Resolves: rhbz#2081278
+- Add support for creating LVM cache pools
+  Resolves: rhbz#2055200
+- Use LVM PV format current_size in LVMVolumeGroupDevice._remove
+  Related: rhbz#2081278
+
+* Tue Feb 01 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-12
+- Fix log message for the LVM devices filter
+  Resolves: rhbz#2034277
+- Exclude unusable disks from PartitionFactory
+  Resolves: rhbz#2017432
+
 * Mon Jan 17 2022 Neal Gompa <ngompa@centosproject.org> - 3.4.0-11.1
 - Enable Btrfs for CentOS Hyperscale SIG
 
