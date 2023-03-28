@@ -19,11 +19,11 @@
 Summary:  A python module for system storage configuration
 Name: python-blivet
 Url: https://storageapis.wordpress.com/projects/blivet
-Version: 3.4.0
+Version: 3.6.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 16%{?prerelease}%{?dist}
+Release: 5%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -33,29 +33,14 @@ Source1: http://github.com/storaged-project/blivet/archive/%{realname}-%{realver
 Patch0: 0001-force-lvm-cli-plugin.patch
 Patch1: 0002-remove-btrfs-plugin.patch
 Patch2: 0003-Revert-More-consistent-lvm-errors.patch
-Patch3: 0005-Fix-unify-importing-mock-module-in-tests.patch
-Patch4: 0006-Fix-util.virt_detect-on-Xen.patch
-Patch5: 0007-Fix-activating-old-style-LVM-snapshots.patch
-Patch6: 0008-Fix-resolving-devices-with-names-that-look-like-BIOS.patch
-Patch7: 0009-Do-not-set-chunk-size-for-RAID1.patch
-Patch8: 0010-Fix-running-tests-in-gating.patch
-Patch9: 0011-Tell-LVM-to-ignore-the-new-devices-file-for-now.patch
-Patch10: 0012-Improve-error-message-printed-for-missing-dependecie.patch
-Patch11: 0013-Use-bigger-chunk-size-for-thinpools-bigger-than-15.8.patch
-Patch12: 0014-LVM-devices-file-support.patch
-Patch13: 0015-iscsi-Replace-all-log_exception_info-calls-with-log.patch
-Patch14: 0016-Fix-log-message-for-the-LVM-devices-filter.patch
-Patch15: 0017-Exclude-unusable-disks-from-PartitionFactory.patch
-Patch16: 0018-Fix-getting-PV-info-in-LVMPhysicalVolume-from-the-ca.patch
-Patch17: 0019-Do-not-crash-when-changing-disklabel-on-disks-with-a.patch
-Patch18: 0020-ActionDestroyDevice-should-not-obsolete-ActionRemove.patch
-Patch19: 0021-Correctly-set-vg_name-after-adding-removing-a-PV-fro.patch
-Patch20: 0022-Add-support-for-creating-LVM-cache-pools.patch
-Patch21: 0023-Use-LVM-PV-format-current_size-in-LVMVolumeGroupDevi.patch
-Patch22: 0024-tests-Mark-fake-disks-in-test_get_related_disks-as-n.patch
-Patch23: 0025-Add-support-for-NPIV-enabled-zFCP-devices.patch
-Patch24: 0026-Add-a-very-simple-NVMe-module.patch
-Patch25: 0027-DDF-RAID-support-using-mdadm.patch
+Patch3: 0004-DDF-RAID-support-using-mdadm.patch
+Patch4: 0005-Revert-Remove-the-Blivet.roots-attribute.patch
+Patch5: 0006-Fix-potential-AttributeError-when-getting-stratis-bl.patch
+Patch6: 0007-tests-Skip-XFS-resize-test-on-CentOS-RHEL-9.patch
+Patch7: 0008-Revert-Adjust-to-new-XFS-min-size.patch
+Patch8: 0009-Catch-BlockDevNotImplementedError-for-btrfs-plugin-c.patch
+Patch9: 0010-Add-basic-support-for-NVMe-and-NVMe-Fabrics-devices.patch
+Patch10: 0011-Default-to-encryption-sector-size-512-for-LUKS-devic.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -163,6 +148,7 @@ Recommends: libblockdev-lvm >= %{libblockdevver}
 Recommends: libblockdev-mdraid >= %{libblockdevver}
 Recommends: libblockdev-mpath >= %{libblockdevver}
 Recommends: libblockdev-nvdimm >= %{libblockdevver}
+Recommends: libblockdev-nvme >= %{libblockdevver}
 Recommends: libblockdev-part >= %{libblockdevver}
 Recommends: libblockdev-swap >= %{libblockdevver}
 Recommends: libblockdev-s390 >= %{libblockdevver}
@@ -218,6 +204,30 @@ configuration.
 %endif
 
 %changelog
+* Thu Jan 19 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-5
+- Default to encryption sector size 512 for LUKS devices
+  Resolves: rhbz#2103800
+
+* Tue Dec 13 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-4
+- Add basic support for NVMe and NVMe Fabrics devices
+  Resolves: rhbz#2123337
+
+* Thu Nov 03 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-3
+- Catch BlockDevNotImplementedError for btrfs plugin calls
+  Resolves: rhbz#2139166
+- Revert "Adjust to new XFS min size"
+  Resolves: rhbz#2139189
+
+* Thu Oct 20 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-2
+- Fix potential AttributeError when getting stratis blockdev info
+  Related: rhbz#2123711
+- tests: Skip XFS resize test on CentOS/RHEL 9
+  Related: rhbz#2123711
+
+* Thu Oct 13 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-1
+- Rebase to the latest upstream release 3.6.0
+  Resolves: rhbz#2123711
+
 * Thu Aug 18 2022 Vojtech Trefny <vtrefny@redhat.com> - 3.4.0-16
 - DDF RAID support using mdadm
   Resolves: rhbz#2109030
