@@ -1,4 +1,4 @@
-From 6bf3378d3d2a1b6a4338df0c4dd36a783a641633 Mon Sep 17 00:00:00 2001
+From f27bdff18e98548f4c094b8cce23ca2d6270e30d Mon Sep 17 00:00:00 2001
 From: Vojtech Trefny <vtrefny@redhat.com>
 Date: Mon, 16 Jul 2018 14:26:11 +0200
 Subject: [PATCH] Remove btrfs from requested libblockdev plugins
@@ -8,7 +8,7 @@ Subject: [PATCH] Remove btrfs from requested libblockdev plugins
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/blivet/__init__.py b/blivet/__init__.py
-index cb75917..09f8b1c 100644
+index 62cc539a..bbc7ea3a 100644
 --- a/blivet/__init__.py
 +++ b/blivet/__init__.py
 @@ -63,9 +63,9 @@ gi.require_version("BlockDev", "2.0")
@@ -24,5 +24,5 @@ index cb75917..09f8b1c 100644
  _requested_plugins = blockdev.plugin_specs_from_names(_REQUESTED_PLUGIN_NAMES)
  # XXX force non-dbus LVM plugin
 -- 
-1.8.3.1
+2.37.3
 
