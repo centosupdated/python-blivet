@@ -23,7 +23,7 @@ Version: 3.6.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 8%{?prerelease}%{?dist}
+Release: 9%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -45,6 +45,7 @@ Patch11: 0012-Add-support-for-specifying-stripe-size-for-RAID-LVs.patch
 Patch12: 0013-Fix-setting-kickstart-data.patch
 Patch13: 0014-Do-not-set-memory-limit-for-LUKS2-when-running-in-FI.patch
 Patch14: 0015-Add-support-for-filesystem-online-resize.patch
+Patch15: 0016-Backport-iSCSI-initiator-name-related-fixes.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -208,6 +209,20 @@ configuration.
 %endif
 
 %changelog
+
+* Mon Jul 24 2023 Jan Pokorny <japokorn@redhat.com> - 3.6.0-9
+  Backport iSCSI initiator name related fixes:
+- Allow changing iSCSI initiator name after setting it
+  Resolves: rhbz#2221935
+- Add a basic test case for the iscsi module
+  Resolves: rhbz#2221935
+- tests: Use blivet-specific prefix for targetcli backing files
+  Resolves: rhbz#2221935
+- iscsi: Save firmware initiator name to /etc/iscsi/initiatorname.iscsi
+  Resolves: rhbz#2221932
+- tests: Improve iscsi_test.ISCSITestCase
+  Resolves: rhbz#2221935
+
 * Wed May 24 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-8
 - Add support for filesystem online resize
   Resolves: RHEL-326
