@@ -23,7 +23,7 @@ Version: 3.6.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 11%{?prerelease}%{?dist}
+Release: 12%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -50,6 +50,7 @@ Patch16: 0017-nvme-additional-rpms-for-dracut.patch
 Patch17: 0018-nvme-TP4126-fixes-1.patch
 Patch18: 0019-nvme-hostnqn_from_active_fabrics_connection.patch
 Patch19: 0020-nvme-add_unit_tests.patch
+Patch20: 0021-Add-support-for-creating-shared-LVM-setups.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -213,6 +214,10 @@ configuration.
 %endif
 
 %changelog
+* Wed Dec 13 2023 Vojtech Trefny <vtrefny@redhat.com> - 3.6.0-12
+- Add support for creating shared LVM setups
+  Resolves: RHEL-324
+
 * Mon Dec 11 2023 Tomas Bzatek <tbzatek@redhat.com> - 3.6.0-11
 - nvme: Retrieve HostNQN from a first active fabrics connection
 - tests: Add a simple unit test for the NVMe module
