@@ -23,7 +23,7 @@ index 17bead15e..5ac41cffa 100644
 -from . import util
 +
 +import gi
-+gi.require_version("BlockDev", "3.0")
++gi.require_version("BlockDev", "2.0")
 +
 +from gi.repository import BlockDev as blockdev
  

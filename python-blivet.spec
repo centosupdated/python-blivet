@@ -23,7 +23,7 @@ Version: 3.6.0
 
 #%%global prerelease .b2
 # prerelease, if defined, should be something like .a1, .b1, .b2.dev1, or .c2
-Release: 10%{?prerelease}%{?dist}
+Release: 11%{?prerelease}%{?dist}
 Epoch: 1
 License: LGPLv2+
 %global realname blivet
@@ -48,6 +48,8 @@ Patch14: 0015-Add-support-for-filesystem-online-resize.patch
 Patch15: 0016-Backport-iSCSI-initiator-name-related-fixes.patch
 Patch16: 0017-nvme-additional-rpms-for-dracut.patch
 Patch17: 0018-nvme-TP4126-fixes-1.patch
+Patch18: 0019-nvme-hostnqn_from_active_fabrics_connection.patch
+Patch19: 0020-nvme-add_unit_tests.patch
 
 # Versions of required components (done so we make sure the buildrequires
 # match the requires versions of things).
@@ -211,6 +213,10 @@ configuration.
 %endif
 
 %changelog
+* Mon Dec 11 2023 Tomas Bzatek <tbzatek@redhat.com> - 3.6.0-11
+- nvme: Retrieve HostNQN from a first active fabrics connection
+- tests: Add a simple unit test for the NVMe module
+  Resolves: RHEL-11541
 
 * Tue Sep 26 2023 Tomas Bzatek <tbzatek@redhat.com> - 3.6.0-10
 - nvme: Require additional rpms for dracut
